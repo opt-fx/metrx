@@ -356,6 +356,18 @@ dialog.wn button, .installbar button { text-shadow:none; }
 
 .views .panel { margin:0; }                 /* both panels fill the row, so Spectrum is as tall as Stereo */
 
+/* the stats rows stay where they are as the numbers change: every value has room for its longest form */
+.mstats b { display:inline-block; text-align:left; white-space:nowrap; }
+#mCrest, #mDc, #lLra, #lTime { min-width:9ch; } #lDelta { min-width:10ch; } #mCorr { min-width:7ch; } #mBal { min-width:12ch; }
+
+/* a section can be switched off from its title: it fades and its light turns red; the layout does not move */
+.cap[data-sw] { cursor:pointer; user-select:none; -webkit-user-select:none; }
+.cap[data-sw]:hover { color:#e4f6ec; } .cap[data-sw]:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:3px; }
+.panel > * { transition:opacity .25s; }
+.panel.off > :not(.cap) { opacity:.22; }
+.panel.off .cap::before { background:#ff5a4a; box-shadow:0 0 7px rgba(255,90,74,.95); }
+.panel.off .cap { color:#ff9d8a; }
+
 </style>
 </head>
 <body>
@@ -450,7 +462,7 @@ dialog.wn button, .installbar button { text-shadow:none; }
     </div>
   </div>
 </main>
-<footer class="credit"><div class="frow"><p class="disc">Works in Chrome, Edge and Safari. The audio never leaves your computer.</p><p class="line"><a class="kofi" href="https://ko-fi.com/optfx">Support OPT-FX on Ko-fi</a><span class="sep">·</span><a class="kofi home" href="https://opt-fx.com/" target="_blank" rel="noopener" title="All the OPT-FX apps">More apps at opt-fx.com</a><span class="sep">·</span><span>Made by OPT</span><span class="ver" title="Build 17">v0.7</span><a class="homelogo" href="https://opt-fx.com/" target="_blank" rel="noopener" title="OPT-FX home" aria-label="OPT-FX home"><svg viewBox="0 0 400 400" role="img" aria-label="OPT logo: a striped sun"><defs><mask id="sunmaskf"><rect width="400" height="400" fill="#fff"/><rect y="224" width="400" height="8"/><rect y="262" width="400" height="13"/><rect y="302" width="400" height="18"/><rect y="344" width="400" height="24"/></mask></defs><circle cx="200" cy="200" r="196" fill="#FF8A1F" mask="url(#sunmaskf)"/></svg></a></p></div></footer>
+<footer class="credit"><div class="frow"><p class="disc">Works in Chrome, Edge and Safari. The audio never leaves your computer.</p><p class="line"><a class="kofi" href="https://ko-fi.com/optfx">Support OPT-FX on Ko-fi</a><span class="sep">·</span><a class="kofi home" href="https://opt-fx.com/" target="_blank" rel="noopener" title="All the OPT-FX apps">More apps at opt-fx.com</a><span class="sep">·</span><span>Made by OPT</span><span class="ver" title="Build 18">v0.8</span><a class="homelogo" href="https://opt-fx.com/" target="_blank" rel="noopener" title="OPT-FX home" aria-label="OPT-FX home"><svg viewBox="0 0 400 400" role="img" aria-label="OPT logo: a striped sun"><defs><mask id="sunmaskf"><rect width="400" height="400" fill="#fff"/><rect y="224" width="400" height="8"/><rect y="262" width="400" height="13"/><rect y="302" width="400" height="18"/><rect y="344" width="400" height="24"/></mask></defs><circle cx="200" cy="200" r="196" fill="#FF8A1F" mask="url(#sunmaskf)"/></svg></a></p></div></footer>
 <script>
 // ---------- App: offline use, install offer, window size, update note ----------
 try {
@@ -866,6 +878,51 @@ MI.keysDirty = true;
 MI.t0 = performance.now();
 getAccess(false);
 requestAnimationFrame(loop);
+
+// src/sections.js
+var KEY = "metrx_off";
+var off = [];
+try {
+  off = JSON.parse(localStorage.getItem(KEY) || "[]");
+  if (!Array.isArray(off)) off = [];
+} catch (e) {
+  off = [];
+}
+var save = () => {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(off));
+  } catch (e) {
+  }
+};
+for (const cap of document.querySelectorAll(".panel > .cap")) {
+  const panel = cap.parentElement, name = (cap.firstChild && cap.firstChild.textContent || "").trim();
+  if (!name) continue;
+  const apply = () => {
+    const is = off.includes(name);
+    panel.classList.toggle("off", is);
+    cap.setAttribute("aria-pressed", String(!is));
+    cap.title = is ? `${name} is switched off. Click to switch it on.` : `${name} is on. Click to fade it out when you don't need it.`;
+  };
+  cap.dataset.sw = name;
+  cap.setAttribute("role", "button");
+  cap.tabIndex = 0;
+  const flip = () => {
+    off = off.includes(name) ? off.filter((n) => n !== name) : [...off, name];
+    apply();
+    save();
+  };
+  cap.addEventListener("click", (e) => {
+    if (e.target.closest("select, button, input, a")) return;
+    flip();
+  });
+  cap.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      flip();
+    }
+  });
+  apply();
+}
 
 // src/loud.js
 var K_SRC = `
@@ -2014,12 +2071,12 @@ function tunerUpdate(hz) {
     T.live = true;
     T.recent.push(hz);
     if (T.recent.length > 3) T.recent.shift();
-    const m = [...T.recent].sort((x, y) => x - y)[T.recent.length >> 1], n = noteName(m, T.a4), off = m - n.target;
+    const m = [...T.recent].sort((x, y) => x - y)[T.recent.length >> 1], n = noteName(m, T.a4), off2 = m - n.target;
     $2("mHz").textContent = m >= 999.95 ? `${(m / 1e3).toFixed(3)} kHz` : `${m.toFixed(1)} Hz`;
     $2("mNote").textContent = n.name;
     $2("mCents").textContent = `${n.cents >= 0 ? "+" : "\u2212"}${Math.abs(n.cents)} \xA2`;
     $2("tTarget").textContent = n.target >= 999.95 ? `${(n.target / 1e3).toFixed(3)} kHz` : `${n.target.toFixed(2)} Hz`;
-    $2("tOff").textContent = `${off >= 0 ? "+" : "\u2212"}${Math.abs(off).toFixed(2)} Hz`;
+    $2("tOff").textContent = `${off2 >= 0 ? "+" : "\u2212"}${Math.abs(off2).toFixed(2)} Hz`;
     $2("mCents").dataset.ok = Math.abs(n.exact) <= 5 ? "1" : "";
     drawGauge(n.exact);
     T.hist.push(n.exact);
@@ -2753,6 +2810,15 @@ frame();
 <!-- What's new: shared snippet (tools/whatsnew-snippet.html in s950rx-working). Edit the JSON block per release. -->
 <script id="whatsnew-data" type="application/json" data-app="Metrx" data-key="metrx_whatsnew" data-legacy="metrx_build" data-accent="#4fd0e0">
 [
+  {
+    "build": 18,
+    "version": "v0.8",
+    "date": "2 Dec 2026",
+    "items": [
+      "Click a section's title to switch it off: it fades and its light turns red, so you can use one thing without the rest pulling your eye. Click again to switch it back on. Nothing moves, and Metrx remembers your choice.",
+      "The Crest, DC offset, Range, Time and Target row, and the Stereo readings, no longer shift sideways as the numbers change."
+    ]
+  },
   {
     "build": 17,
     "version": "v0.7",
