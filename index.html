@@ -244,12 +244,12 @@ main > header { margin-bottom:10px; }
 .side { display:flex; flex-direction:column; gap:12px; min-height:0; } .side .panel { margin:0; flex:none; }
 .side .tuner { flex:1 0 auto; display:flex; flex-direction:column; }
 .main { display:flex; flex-direction:column; gap:12px; min-height:0; } .main > .panel, .main > .views { margin:0; }
-.main > .panel:first-child { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
+.main > .panel.scr { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
 .screen { aspect-ratio:auto; max-height:none; flex:1 1 auto; min-height:200px; margin:0 0 10px; }
 .row.ctl { margin:0 0 4px; } .krow.knobs { margin-top:8px; padding-top:8px; }
 footer.credit { margin:4px 0 8px; }
 .mstats { margin-top:6px; } .meters { margin-top:2px; gap:6px; }
-.main > .panel:nth-child(2) { flex:none; }
+.main > .panel:not(.scr) { flex:none; }
 
 /* the two lower views */
 .views { flex:none; height:300px; display:grid; grid-template-columns:minmax(0, 1fr) 330px; gap:12px; }
@@ -376,11 +376,14 @@ dialog.wn button, .installbar button { text-shadow:none; }
   <header><div class="brand"><h1>Met<span>rx</span></h1><p class="sub">Scope, spectrum, loudness, MIDI and a tuner for synths and samplers</p></div><button id="installBtn" type="button" title="Install Metrx as an app: its own window and Dock icon, and it works offline">Install app</button></header>
   <div class="layout">
     <aside class="side">
-      <section class="panel"><div class="cap">Input</div>
+      <section class="panel nosw"><div class="cap">Input</div>
         <div class="row frm"><label for="dev">Input</label><select id="dev" title="The audio input to watch. Use the line input of your audio interface for a synth."></select></div>
         <div class="keys"><button id="listen" title="Start listening to the chosen input (the browser asks for permission once)">Listen</button><button id="demoBtn" title="Watch a built-in test signal instead, so you can try the controls">Demo signal</button></div>
         <div id="demoRow" class="row" hidden><label for="demoWave">Wave</label><select id="demoWave"><option value="sine">Sine</option><option value="sawtooth">Saw</option><option value="square">Square</option><option value="triangle">Triangle</option><option value="complex">Complex (SCW)</option></select><label for="demoHz">Hz</label><input id="demoHz" type="number" min="20" max="8000" value="220"><label for="demoLvl">Level</label><select id="demoLvl" title="How loud the test signal is, to try the meters"><option value="0">0 dBFS</option><option value="-3" selected>-3 dBFS</option><option value="-6">-6 dBFS</option><option value="-12">-12 dBFS</option><option value="-20">-20 dBFS</option><option value="-40">-40 dBFS</option><option value="6">+6 (clipped)</option></select><label for="demoR">Right</label><select id="demoR" title="The right channel, to try the X-Y display"><option value="1.003">1:1, slowly turning</option><option value="2">2:1</option><option value="1.5">3:2</option><option value="0">off</option></select></div>
         <p class="note" id="inNote">Not listening yet.</p>
+      </section>
+      <section class="panel"><div class="cap">Measure</div>
+        <dl class="meas"><dt>Peak-to-peak</dt><dd id="mPP">—</dd><dt>Peak</dt><dd id="mPk">—</dd><dt>RMS</dt><dd id="mRms">—</dd><dt>Sample rate</dt><dd id="mSr">—</dd></dl>
       </section>
       <section class="panel sgen"><div class="cap">Generator</div>
         <div class="gform">
@@ -399,25 +402,8 @@ dialog.wn button, .installbar button { text-shadow:none; }
         <div class="row"><label for="tRef">A4 =</label><select id="tRef" title="The pitch of A4 the tuner measures against"><option value="440" selected>440 Hz</option><option value="442">442 Hz</option><option value="444">444 Hz</option><option value="432">432 Hz</option><option value="415">415 Hz</option></select><button id="tClear" title="Clear the drift graph">Clear</button></div>
         <div class="dlab"><span>Drift, last 30 s</span><span>±50 ¢</span></div><div class="dwrap"><canvas id="tdrift" aria-label="Pitch drift over the last 30 seconds"></canvas></div>
       </section>
-      <section class="panel"><div class="cap">Measure</div>
-        <dl class="meas"><dt>Peak-to-peak</dt><dd id="mPP">—</dd><dt>Peak</dt><dd id="mPk">—</dd><dt>RMS</dt><dd id="mRms">—</dd><dt>Sample rate</dt><dd id="mSr">—</dd></dl>
-      </section>
     </aside>
     <div class="main">
-      <section class="panel"><div class="cap">Screen</div>
-        <div class="screen" id="screen"><canvas id="grid"></canvas><canvas id="trace"></canvas><div id="hud" class="hud"></div></div>
-        <div class="row ctl">
-          <button id="run" title="Freeze or resume the picture (space bar)">Stop</button>
-          <button id="single" title="Wait for one trigger, show it, then freeze">Single</button>
-          <label for="mode">Display</label><select id="mode"><option value="L">Left</option><option value="R">Right</option><option value="LR">Left and right</option><option value="XY">X-Y</option></select>
-          <label for="trigMode">Trigger</label><select id="trigMode"><option value="lock">Lock to wave</option><option value="auto">Level, auto</option><option value="normal">Level, normal</option></select>
-          <label for="trigSrc">on</label><select id="trigSrc"><option value="L">Left</option><option value="R">Right</option></select>
-          <label for="trigEdge">edge</label><select id="trigEdge"><option value="up">Rising</option><option value="down">Falling</option></select>
-          <label class="check" for="persist"><input id="persist" type="checkbox"> Persistence</label>
-          <button id="snap" title="Save the screen as a PNG picture">Save PNG</button>
-        </div>
-        <div class="krow knobs" id="knobs"></div>
-      </section>
       <section class="panel"><div class="cap">Levels</div>
         <div class="meters" id="meters">
           <div class="mrow" data-ch="0"><span class="mch">L</span><canvas class="mbar"></canvas><dl class="mnum"><dt>Peak hold</dt><dd data-f="hold">—</dd><dt>True peak</dt><dd data-f="tp">—</dd><dt>RMS</dt><dd data-f="rms">—</dd></dl><button class="clip" data-f="clip" title="Lights when the signal clips (two or more samples in a row at full scale). Click to clear.">CLIP</button></div>
@@ -440,6 +426,20 @@ dialog.wn button, .installbar button { text-shadow:none; }
           <div class="mstats vstats"><span title="Left against right: +1 the same, 0 unrelated, -1 opposite polarity (they cancel in mono)">Correlation <b id="mCorr">—</b></span><span title="Left RMS minus right RMS">Balance <b id="mBal">—</b></span></div>
         </section>
       </div>
+      <section class="panel scr"><div class="cap">Screen</div>
+        <div class="screen" id="screen"><canvas id="grid"></canvas><canvas id="trace"></canvas><div id="hud" class="hud"></div></div>
+        <div class="row ctl">
+          <button id="run" title="Freeze or resume the picture (space bar)">Stop</button>
+          <button id="single" title="Wait for one trigger, show it, then freeze">Single</button>
+          <label for="mode">Display</label><select id="mode"><option value="L">Left</option><option value="R">Right</option><option value="LR">Left and right</option><option value="XY">X-Y</option></select>
+          <label for="trigMode">Trigger</label><select id="trigMode"><option value="lock">Lock to wave</option><option value="auto">Level, auto</option><option value="normal">Level, normal</option></select>
+          <label for="trigSrc">on</label><select id="trigSrc"><option value="L">Left</option><option value="R">Right</option></select>
+          <label for="trigEdge">edge</label><select id="trigEdge"><option value="up">Rising</option><option value="down">Falling</option></select>
+          <label class="check" for="persist"><input id="persist" type="checkbox"> Persistence</label>
+          <button id="snap" title="Save the screen as a PNG picture">Save PNG</button>
+        </div>
+        <div class="krow knobs" id="knobs"></div>
+      </section>
       <section class="panel midi" id="midiPanel"><div class="cap">MIDI monitor<span class="mstat" id="mStat" role="status"></span></div>
         <div class="row ctl mctl">
           <select id="mIn" aria-label="MIDI input" title="Which MIDI input to watch"><option value="">All inputs</option></select>
@@ -462,7 +462,7 @@ dialog.wn button, .installbar button { text-shadow:none; }
     </div>
   </div>
 </main>
-<footer class="credit"><div class="frow"><p class="disc">Works in Chrome, Edge and Safari. The audio never leaves your computer.</p><p class="line"><a class="kofi" href="https://ko-fi.com/optfx">Support OPT-FX on Ko-fi</a><span class="sep">·</span><a class="kofi home" href="https://opt-fx.com/" target="_blank" rel="noopener" title="All the OPT-FX apps">More apps at opt-fx.com</a><span class="sep">·</span><span>Made by OPT</span><span class="ver" title="Build 19">v0.9</span><a class="homelogo" href="https://opt-fx.com/" target="_blank" rel="noopener" title="OPT-FX home" aria-label="OPT-FX home"><svg viewBox="0 0 400 400" role="img" aria-label="OPT logo: a striped sun"><defs><mask id="sunmaskf"><rect width="400" height="400" fill="#fff"/><rect y="224" width="400" height="8"/><rect y="262" width="400" height="13"/><rect y="302" width="400" height="18"/><rect y="344" width="400" height="24"/></mask></defs><circle cx="200" cy="200" r="196" fill="#FF8A1F" mask="url(#sunmaskf)"/></svg></a></p></div></footer>
+<footer class="credit"><div class="frow"><p class="disc">Works in Chrome, Edge and Safari. The audio never leaves your computer.</p><p class="line"><a class="kofi" href="https://ko-fi.com/optfx">Support OPT-FX on Ko-fi</a><span class="sep">·</span><a class="kofi home" href="https://opt-fx.com/" target="_blank" rel="noopener" title="All the OPT-FX apps">More apps at opt-fx.com</a><span class="sep">·</span><span>Made by OPT</span><span class="ver" title="Build 20">v1.0</span><a class="homelogo" href="https://opt-fx.com/" target="_blank" rel="noopener" title="OPT-FX home" aria-label="OPT-FX home"><svg viewBox="0 0 400 400" role="img" aria-label="OPT logo: a striped sun"><defs><mask id="sunmaskf"><rect width="400" height="400" fill="#fff"/><rect y="224" width="400" height="8"/><rect y="262" width="400" height="13"/><rect y="302" width="400" height="18"/><rect y="344" width="400" height="24"/></mask></defs><circle cx="200" cy="200" r="196" fill="#FF8A1F" mask="url(#sunmaskf)"/></svg></a></p></div></footer>
 <script>
 // ---------- App: offline use, install offer, window size, update note ----------
 try {
@@ -722,7 +722,7 @@ function watch(name, fn) {
   (watchers[name] = watchers[name] || []).push(fn);
   fn(isOff(name));
 }
-for (const cap of document.querySelectorAll(".panel > .cap")) {
+for (const cap of document.querySelectorAll(".panel:not(.nosw) > .cap")) {
   const panel = cap.parentElement, name = (cap.firstChild && cap.firstChild.textContent || "").trim();
   if (!name) continue;
   const apply = (notify) => {
@@ -2838,11 +2838,20 @@ frame();
 <script id="whatsnew-data" type="application/json" data-app="Metrx" data-key="metrx_whatsnew" data-legacy="metrx_build" data-accent="#4fd0e0">
 [
   {
+    "build": 20,
+    "version": "v1.0",
+    "date": "2 Dec 2026",
+    "items": [
+      "Metrx is now version 1.0: scope, spectrum and spectrogram, levels, loudness, stereo view, tuner, signal generator and MIDI monitor, installable as an app."
+    ]
+  },
+  {
     "build": 19,
     "version": "v0.9",
     "date": "2 Dec 2026",
     "items": [
-      "Switching a section off from its title now really switches it off: it stops working and stops using the processor, as well as fading with a red light.",
+      "Switching a section off from its title (every section except Input) now really switches it off: it stops working and stops using the processor, as well as fading with a red light.",
+      "Measure now sits under Input, and Screen sits just above the MIDI monitor, with Levels, Spectrum and Stereo at the top.",
       "Generator off stops the sound. MIDI monitor off stops listening. Levels off pauses the loudness reading until you switch it back on."
     ]
   },
