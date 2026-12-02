@@ -462,7 +462,7 @@ dialog.wn button, .installbar button { text-shadow:none; }
     </div>
   </div>
 </main>
-<footer class="credit"><div class="frow"><p class="disc">Works in Chrome, Edge and Safari. The audio never leaves your computer.</p><p class="line"><a class="kofi" href="https://ko-fi.com/optfx">Support OPT-FX on Ko-fi</a><span class="sep">·</span><a class="kofi home" href="https://opt-fx.com/" target="_blank" rel="noopener" title="All the OPT-FX apps">More apps at opt-fx.com</a><span class="sep">·</span><span>Made by OPT</span><span class="ver" title="Build 18">v0.8</span><a class="homelogo" href="https://opt-fx.com/" target="_blank" rel="noopener" title="OPT-FX home" aria-label="OPT-FX home"><svg viewBox="0 0 400 400" role="img" aria-label="OPT logo: a striped sun"><defs><mask id="sunmaskf"><rect width="400" height="400" fill="#fff"/><rect y="224" width="400" height="8"/><rect y="262" width="400" height="13"/><rect y="302" width="400" height="18"/><rect y="344" width="400" height="24"/></mask></defs><circle cx="200" cy="200" r="196" fill="#FF8A1F" mask="url(#sunmaskf)"/></svg></a></p></div></footer>
+<footer class="credit"><div class="frow"><p class="disc">Works in Chrome, Edge and Safari. The audio never leaves your computer.</p><p class="line"><a class="kofi" href="https://ko-fi.com/optfx">Support OPT-FX on Ko-fi</a><span class="sep">·</span><a class="kofi home" href="https://opt-fx.com/" target="_blank" rel="noopener" title="All the OPT-FX apps">More apps at opt-fx.com</a><span class="sep">·</span><span>Made by OPT</span><span class="ver" title="Build 19">v0.9</span><a class="homelogo" href="https://opt-fx.com/" target="_blank" rel="noopener" title="OPT-FX home" aria-label="OPT-FX home"><svg viewBox="0 0 400 400" role="img" aria-label="OPT logo: a striped sun"><defs><mask id="sunmaskf"><rect width="400" height="400" fill="#fff"/><rect y="224" width="400" height="8"/><rect y="262" width="400" height="13"/><rect y="302" width="400" height="18"/><rect y="344" width="400" height="24"/></mask></defs><circle cx="200" cy="200" r="196" fill="#FF8A1F" mask="url(#sunmaskf)"/></svg></a></p></div></footer>
 <script>
 // ---------- App: offline use, install offer, window size, update note ----------
 try {
@@ -701,6 +701,59 @@ var Tempo = class {
   }
 };
 
+// src/sections.js
+var KEY = "metrx_off";
+var off = [];
+try {
+  off = JSON.parse(localStorage.getItem(KEY) || "[]");
+  if (!Array.isArray(off)) off = [];
+} catch (e) {
+  off = [];
+}
+var save = () => {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(off));
+  } catch (e) {
+  }
+};
+var watchers = {};
+var isOff = (name) => off.includes(name);
+function watch(name, fn) {
+  (watchers[name] = watchers[name] || []).push(fn);
+  fn(isOff(name));
+}
+for (const cap of document.querySelectorAll(".panel > .cap")) {
+  const panel = cap.parentElement, name = (cap.firstChild && cap.firstChild.textContent || "").trim();
+  if (!name) continue;
+  const apply = (notify) => {
+    const is = isOff(name);
+    panel.classList.toggle("off", is);
+    cap.setAttribute("aria-pressed", String(!is));
+    for (const el2 of panel.children) if (el2 !== cap) el2.inert = is;
+    cap.title = is ? `${name} is switched off. Click to switch it on.` : `${name} is on. Click to switch it off when you don't need it.`;
+    if (notify) for (const fn of watchers[name] || []) fn(is);
+  };
+  cap.dataset.sw = name;
+  cap.setAttribute("role", "button");
+  cap.tabIndex = 0;
+  const flip = () => {
+    off = isOff(name) ? off.filter((n) => n !== name) : [...off, name];
+    apply(true);
+    save();
+  };
+  cap.addEventListener("click", (e) => {
+    if (e.target.closest("select, button, input, a")) return;
+    flip();
+  });
+  cap.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      flip();
+    }
+  });
+  apply(false);
+}
+
 // src/midiui.js
 var $ = (id) => document.getElementById(id);
 var MAXROWS = 400;
@@ -873,56 +926,19 @@ function loop(now) {
 new ResizeObserver(() => {
   MI.keysDirty = true;
 }).observe(keys);
-MI.open = true;
-MI.keysDirty = true;
-MI.t0 = performance.now();
-getAccess(false);
-requestAnimationFrame(loop);
-
-// src/sections.js
-var KEY = "metrx_off";
-var off = [];
-try {
-  off = JSON.parse(localStorage.getItem(KEY) || "[]");
-  if (!Array.isArray(off)) off = [];
-} catch (e) {
-  off = [];
+function setOn(on2) {
+  if (on2 === MI.open) return;
+  MI.open = on2;
+  if (on2) {
+    MI.keysDirty = true;
+    MI.t0 = performance.now();
+    if (MI.access) refresh();
+    else getAccess(false);
+    requestAnimationFrame(loop);
+  } else if (MI.access) for (const i of MI.access.inputs.values()) i.onmidimessage = null;
 }
-var save = () => {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(off));
-  } catch (e) {
-  }
-};
-for (const cap of document.querySelectorAll(".panel > .cap")) {
-  const panel = cap.parentElement, name = (cap.firstChild && cap.firstChild.textContent || "").trim();
-  if (!name) continue;
-  const apply = () => {
-    const is = off.includes(name);
-    panel.classList.toggle("off", is);
-    cap.setAttribute("aria-pressed", String(!is));
-    cap.title = is ? `${name} is switched off. Click to switch it on.` : `${name} is on. Click to fade it out when you don't need it.`;
-  };
-  cap.dataset.sw = name;
-  cap.setAttribute("role", "button");
-  cap.tabIndex = 0;
-  const flip = () => {
-    off = off.includes(name) ? off.filter((n) => n !== name) : [...off, name];
-    apply();
-    save();
-  };
-  cap.addEventListener("click", (e) => {
-    if (e.target.closest("select, button, input, a")) return;
-    flip();
-  });
-  cap.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      flip();
-    }
-  });
-  apply();
-}
+MI.open = false;
+watch("MIDI monitor", (off2) => setOn(!off2));
 
 // src/loud.js
 var K_SRC = `
@@ -1688,6 +1704,7 @@ function frame(ts) {
   S.frame = requestAnimationFrame(frame);
   meters(ts || performance.now());
   views(ts || performance.now());
+  if (isOff("Screen")) return;
   if (!S.have || !S.ctx) {
     t2.clearRect(0, 0, W, H);
     hud();
@@ -1759,14 +1776,17 @@ function stats(buf) {
   S.stats = a;
   S.period = a && a.pp >= 2e-3 ? estimatePeriod(buf, sr) : 0;
   if (!S.period) S.lock.reset();
+  const mo = !isOff("Measure");
   if (!a || a.pp < 2e-3) {
-    for (const id of ["mPP", "mPk", "mRms"]) $2(id).textContent = "\u2014";
+    if (mo) for (const id of ["mPP", "mPk", "mRms"]) $2(id).textContent = "\u2014";
     tunerUpdate(0);
     return;
   }
-  $2("mPP").textContent = `${a.pp.toFixed(3)} FS`;
-  $2("mPk").textContent = `${(20 * Math.log10(a.peak)).toFixed(1)} dBFS`;
-  $2("mRms").textContent = `${(20 * Math.log10(a.rms)).toFixed(1)} dBFS`;
+  if (mo) {
+    $2("mPP").textContent = `${a.pp.toFixed(3)} FS`;
+    $2("mPk").textContent = `${(20 * Math.log10(a.peak)).toFixed(1)} dBFS`;
+    $2("mRms").textContent = `${(20 * Math.log10(a.rms)).toFixed(1)} dBFS`;
+  }
   const hzP = S.period > 0 ? sr / S.period : 0;
   const hz = a.hz > 0 && (!hzP || Math.abs(a.hz / hzP - 1) < 0.03) ? a.hz : hzP;
   a.hz = hz;
@@ -1923,6 +1943,9 @@ async function gPlay() {
   gSay();
   gOutputs();
 }
+watch("Generator", (off2) => {
+  if (off2 && G.on) gPlay();
+});
 function gRestart() {
   if (!G.on) {
     gSync();
@@ -2059,6 +2082,7 @@ function drawDrift() {
   g.stroke();
 }
 function tunerUpdate(hz) {
+  if (isOff("Tuner")) return;
   if (!hz) {
     T.recent.length = 0;
     for (const id of ["mHz", "mNote", "mCents", "tTarget", "tOff"]) $2(id).textContent = "\u2014";
@@ -2448,9 +2472,9 @@ function views(now) {
       stats(S.mb[S.mono || $2("trigSrc").value !== "R" ? 0 : 1]);
     }
   } else if (T.live) tunerUpdate(0);
-  drawSpec(now, dt);
-  drawVec();
-  loudDraw(now);
+  if (!isOff("Spectrum")) drawSpec(now, dt);
+  if (!isOff("Stereo")) drawVec();
+  if (!isOff("Levels")) loudDraw(now);
 }
 for (const [el2, fn] of [[$2("screen"), resize], [$2("specBox"), sizeSpec], [$2("vecBox"), sizeVec], [tg, () => {
   fitCanvas(tg);
@@ -2580,6 +2604,7 @@ function meters(now) {
   for (let i = 0; i < nch; i++) {
     S.an[i].getFloatTimeDomainData(S.mb[i]);
     const x = S.mb[i], m = M.ch[i];
+    if (isOff("Levels")) continue;
     const pk = peakOf(x, lo, hi), tp = Math.max(pk, truePeak(x, lo, hi)), pdb = toDb(pk), tdb = toDb(tp), rdb = toDb(rmsOf(x, NBUF - win, NBUF));
     m.bar = Math.max(pdb, m.bar - FALL * dt);
     m.rms = rdb;
@@ -2611,10 +2636,12 @@ function meters(now) {
   if (now - M.ct > 200) {
     M.ct = now;
     const x0 = S.mb[0], pkw = peakOf(x0, NBUF - win, NBUF), rw = rmsOf(x0, NBUF - win, NBUF);
-    $2("mCrest").textContent = rw > 1e-6 ? `${(Math.round(toDb(pkw / rw) * 10) / 10).toFixed(1)} dB` : "\u2014";
+    const lv = !isOff("Levels"), st = !isOff("Stereo");
+    if (lv) $2("mCrest").textContent = rw > 1e-6 ? `${(Math.round(toDb(pkw / rw) * 10) / 10).toFixed(1)} dB` : "\u2014";
     const dc = meanOf(x0, NBUF - win, NBUF);
-    $2("mDc").textContent = rw > 1e-6 ? `${sgn(dc * 100, 2)} %` : "\u2014";
-    if (S.mono) {
+    if (lv) $2("mDc").textContent = rw > 1e-6 ? `${sgn(dc * 100, 2)} %` : "\u2014";
+    if (!st) {
+    } else if (S.mono) {
       $2("mCorr").textContent = "mono";
       $2("mBal").textContent = "\u2014";
       corrBar(null);
@@ -2660,12 +2687,12 @@ function loudAttach(ctx, srcL, srcR) {
     if (kind === "worklet") {
       node = new AudioWorkletNode(ctx, "metrx-loud", { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 2, channelCountMode: "explicit", outputChannelCount: [1] });
       node.port.onmessage = (m) => {
-        if (my === LD.token) LD.gate.push(m.data);
+        if (my === LD.token && !isOff("Levels")) LD.gate.push(m.data);
       };
     } else {
       node = ctx.createScriptProcessor(4096, 2, 1);
       const blk = new LoudBlock(ctx.sampleRate, (e) => {
-        if (my === LD.token) LD.gate.push(e);
+        if (my === LD.token && !isOff("Levels")) LD.gate.push(e);
       });
       node.onaudioprocess = (ev) => blk.run(ev.inputBuffer.getChannelData(0), ev.inputBuffer.getChannelData(1));
     }
@@ -2810,6 +2837,15 @@ frame();
 <!-- What's new: shared snippet (tools/whatsnew-snippet.html in s950rx-working). Edit the JSON block per release. -->
 <script id="whatsnew-data" type="application/json" data-app="Metrx" data-key="metrx_whatsnew" data-legacy="metrx_build" data-accent="#4fd0e0">
 [
+  {
+    "build": 19,
+    "version": "v0.9",
+    "date": "2 Dec 2026",
+    "items": [
+      "Switching a section off from its title now really switches it off: it stops working and stops using the processor, as well as fading with a red light.",
+      "Generator off stops the sound. MIDI monitor off stops listening. Levels off pauses the loudness reading until you switch it back on."
+    ]
+  },
   {
     "build": 18,
     "version": "v0.8",
