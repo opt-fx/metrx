@@ -199,7 +199,7 @@ input[type=range] { accent-color:#7d7d80; } /* grey sliders, as in S700rx */
 .mnum { display:grid; grid-template-columns:auto auto; gap:1px 10px; margin:0; font-size:11.5px; align-items:baseline; } .mnum dt { color:var(--quiet); } .mnum dd { margin:0; text-align:right; font:600 12px ui-monospace, Menlo, monospace; min-width:92px; } .mnum dd.over { color:var(--accent); }
 .clip { padding:4px 0; font-size:11px; letter-spacing:.08em; color:var(--quiet); background:var(--btn); } .clip.on { background:var(--accent); color:#fff; border-color:var(--accent); }
 .mstats { display:flex; flex-wrap:wrap; gap:6px 22px; align-items:center; margin-top:10px; font-size:12.5px; color:var(--quiet); } .mstats b { color:var(--ink); font:600 12.5px ui-monospace, Menlo, monospace; margin-left:4px; } .mstats button { margin-left:auto; }
-@media (max-width:700px) { .mrow { grid-template-columns:22px 1fr 62px; } .mscalerow span:nth-child(3) { display:none; } .mnum { grid-column:2 / 4; grid-row:2; grid-template-columns:repeat(6, auto); } }
+@media (max-width:700px) { .mrow, .lrow { grid-template-columns:22px 1fr 62px; } .mscalerow span:nth-child(3) { display:none; } .mnum { grid-column:2 / 4; grid-row:2; grid-template-columns:repeat(6, auto); } }
 
 #demoRow { display:grid; grid-template-columns:auto 1fr; gap:8px 10px; align-items:center; } #demoRow select, #demoRow input { width:100%; } #demoHz { width:100%; }
 
@@ -276,7 +276,7 @@ footer.credit { margin:4px 0 8px; }
 @media (max-width:900px) { body { height:auto; } .views { grid-template-columns:1fr; height:auto; } .views .panel { height:300px; } .screen { min-height:300px; } }
 
 /* install offer and update note (as in the other apps, in the Metrx colours) */
-#installBtn { display:none; margin-left:auto; align-self:center; height:auto; min-height:0; padding:5px 11px; font-size:12px; }
+#installBtn { display:none; margin-left:10px; align-self:center; height:auto; min-height:0; padding:5px 11px; font-size:12px; }
 #installBtn.show { display:inline-flex; }
 .installbar { display:none; align-items:center; gap:12px; margin:0 0 10px; background:#0f2e2b; border:1px solid var(--edge); border-radius:8px; padding:8px 14px; font-size:13px; }
 .installbar.show { display:flex; } .installbar .msg { flex:1; } .installbar .msg b { color:var(--accent); }
@@ -328,12 +328,37 @@ footer.credit .wn-link { margin-left:8px; color:inherit; background:none; border
 /* the form panels (Input, Generator) share one label column, so their fields line up */
 .frm, #demoRow, .gform { display:grid; grid-template-columns:76px minmax(0, 1fr); gap:8px 10px; align-items:center; } .frm select { width:100%; }
 
+/* loudness */
+.lrow { display:grid; grid-template-columns:22px minmax(120px,1fr) 214px 62px; gap:12px; align-items:center; } .lrow .mch { font-size:11px; letter-spacing:0; } #lscale { width:100%; height:16px; display:block; }
+.mstats .tgt { display:inline-flex; align-items:center; gap:8px; margin:0; } .mstats .tgt select { height:32px; min-height:32px; font-size:14px; padding:0 30px 0 10px; width:158px; }
+.mnum dd.over { color:var(--red); }
+
+/* MIDI monitor */
+.main > .midi { flex:none; margin:0; } .midi[hidden] { display:none; }
+body.midi-on { height:max(100vh, 1410px); }
+#midiBtn { margin-left:auto; align-self:center; height:auto; min-height:0; padding:5px 11px; font-size:12px; } #midiBtn[aria-pressed="true"] { background:var(--accent); color:#06201e; border-color:var(--accent); }
+.midi .cap .mstat { margin-left:auto; font:11.5px ui-monospace, Menlo, Consolas, monospace; letter-spacing:0; color:var(--quiet); }
+.midi .mctl { margin:8px 0; gap:6px 12px; flex-wrap:wrap; align-items:center; }
+.midi .mctl select { height:32px; min-height:32px; font-size:14px; padding:0 30px 0 10px; width:136px; } .midi .mctl button { height:32px; min-height:32px; font-size:14px; }
+.midi label.check { display:inline-flex; align-items:center; gap:8px; height:32px; min-height:32px; padding:0; margin:0; line-height:1; font-size:14px; color:var(--ink); } .midi label.check input { margin:0; }
+.midi .mctl #mPause { margin-left:auto; } .midi .mctl #mPause, .midi .mctl #mClear { width:78px; padding:0; }
+.mbody { display:grid; grid-template-columns:minmax(0, 1fr) 330px; gap:12px; height:112px; }
+.mlog { overflow-y:auto; background:#031210; border:1px solid #02100d; border-radius:4px; font:12.5px/1.55 ui-monospace, Menlo, Consolas, monospace; padding:3px 0; scrollbar-width:thin; }
+.mlog .mempty { margin:0; padding:6px 10px; color:var(--quiet); font:13px system-ui, sans-serif; }
+.ml { display:grid; grid-template-columns:58px 44px 88px minmax(0, 1fr) 110px; gap:10px; padding:0 10px; white-space:nowrap; } .ml.many { grid-template-columns:58px 118px 44px 88px minmax(0, 1fr) 110px; }
+.ml .p { display:none; } .ml.many .p { display:block; } .ml span { overflow:hidden; text-overflow:ellipsis; }
+.ml .t, .ml .h, .ml .c, .ml .p { color:var(--quiet); } .ml .d { color:#e4f6ec; }
+.ml.k-noteon .ty { color:#4fd0e0; } .ml.k-noteoff .ty { color:#5c8f9a; } .ml.k-cc .ty { color:#ffbd5c; } .ml.k-bend .ty, .ml.k-pressure .ty, .ml.k-poly .ty { color:#9be3ee; } .ml.k-program .ty { color:#e4f6ec; } .ml.k-sysex .ty { color:#ff9d8a; } .ml.k-clock .ty, .ml.k-transport .ty, .ml.k-sense .ty, .ml.k-sys .ty { color:var(--quiet); }
+.mside { display:flex; flex-direction:column; gap:8px; min-height:0; } .mside canvas { width:100%; height:44px; display:block; border-radius:3px; background:#031210; }
+.mside .meas { grid-template-columns:auto 1fr auto 1fr; gap:6px 10px; margin:0; } .mside .meas dd { text-align:right; white-space:nowrap; }
+@media (max-width:900px) { body.midi-on { height:auto; } .mbody { grid-template-columns:1fr; height:auto; } .mlog { height:140px; } }
+
 </style>
 </head>
 <body>
 <main>
   <div class="installbar" id="installBar"><div class="msg"><b>Metrx works as an app on your computer.</b> <span id="installHint">Its own window and Dock icon, and it opens without a connection.</span></div><button class="go" id="installBarBtn" type="button">Install app</button><button id="installBarNo" type="button">Not now</button></div>
-  <header><div class="brand"><h1>Met<span>rx</span></h1><p class="sub">Scope, spectrum, meters and a tuner for synths and samplers</p></div><button id="installBtn" type="button" title="Install Metrx as an app: its own window and Dock icon, and it works offline">Install app</button></header>
+  <header><div class="brand"><h1>Met<span>rx</span></h1><p class="sub">Scope, spectrum, loudness, MIDI and a tuner for synths and samplers</p></div><button id="midiBtn" type="button" aria-pressed="false" aria-controls="midiPanel" title="Show what your MIDI devices send: notes, controllers, clock and more">MIDI monitor</button><button id="installBtn" type="button" title="Install Metrx as an app: its own window and Dock icon, and it works offline">Install app</button></header>
   <div class="layout">
     <aside class="side">
       <section class="panel"><div class="cap">Input</div>
@@ -383,8 +408,10 @@ footer.credit .wn-link { margin-left:8px; color:inherit; background:none; border
           <div class="mrow" data-ch="0"><span class="mch">L</span><canvas class="mbar"></canvas><dl class="mnum"><dt>Peak hold</dt><dd data-f="hold">—</dd><dt>True peak</dt><dd data-f="tp">—</dd><dt>RMS</dt><dd data-f="rms">—</dd></dl><button class="clip" data-f="clip" title="Lights when the signal clips (two or more samples in a row at full scale). Click to clear.">CLIP</button></div>
           <div class="mrow" data-ch="1"><span class="mch">R</span><canvas class="mbar"></canvas><dl class="mnum"><dt>Peak hold</dt><dd data-f="hold">—</dd><dt>True peak</dt><dd data-f="tp">—</dd><dt>RMS</dt><dd data-f="rms">—</dd></dl><button class="clip" data-f="clip" title="Lights when the signal clips (two or more samples in a row at full scale). Click to clear.">CLIP</button></div>
           <div class="mscalerow"><span></span><canvas id="mscale"></canvas><span></span><span></span></div>
+          <div class="lrow"><span class="mch" title="Loudness, in LUFS (ITU-R BS.1770 K-weighting)">LU</span><canvas id="lbar" class="mbar" title="Momentary loudness (400 ms) as the bar, short-term (3 s) as the white mark, and the target as the amber line. Click to restart the integrated loudness."></canvas><dl class="mnum"><dt>Momentary</dt><dd id="lMom">—</dd><dt>Short-term</dt><dd id="lShort">—</dd><dt>Integrated</dt><dd id="lInt">—</dd></dl><button class="clip" id="lReset" type="button" title="Restart the integrated loudness and the range">RESET</button></div>
+          <div class="mscalerow"><span></span><canvas id="lscale"></canvas><span></span><span></span></div>
         </div>
-        <div class="mstats"><span title="Peak over RMS, over the last 300 ms: how spiky the signal is">Crest <b id="mCrest">—</b></span><span title="The average level of the signal, which should be zero. A sampler or synth with a DC offset wastes headroom.">DC offset <b id="mDc">—</b></span><button id="mReset" title="Clear the peak holds, true peaks and clip lights">Reset holds</button></div>
+        <div class="mstats"><span title="Peak over RMS, over the last 300 ms: how spiky the signal is">Crest <b id="mCrest">—</b></span><span title="The average level of the signal, which should be zero. A sampler or synth with a DC offset wastes headroom.">DC offset <b id="mDc">—</b></span><span title="Loudness range: how much the loudness moves about, from the quiet to the loud parts (EBU Tech 3342)">Range <b id="lLra">—</b></span><span title="How long the integrated loudness has been measuring">Time <b id="lTime">0:00</b></span><span class="tgt"><span>Target</span><select id="lTgt" aria-label="Loudness target" title="The loudness a service or broadcaster asks for. The amber line on the bar marks it, and the difference is shown next to it."><option value="-14" selected>−14 Streaming</option><option value="-16">−16 Podcast</option><option value="-23">−23 EBU R128</option><option value="-24">−24 US TV</option><option value="">None</option></select><b id="lDelta">—</b></span><button id="mReset" title="Clear the peak holds, true peaks and clip lights">Reset holds</button></div>
       </section>
       <div class="views">
         <section class="panel spec"><div class="cap">Spectrum</div>
@@ -398,10 +425,29 @@ footer.credit .wn-link { margin-left:8px; color:inherit; background:none; border
           <div class="mstats vstats"><span title="Left against right: +1 the same, 0 unrelated, -1 opposite polarity (they cancel in mono)">Correlation <b id="mCorr">—</b></span><span title="Left RMS minus right RMS">Balance <b id="mBal">—</b></span></div>
         </section>
       </div>
+      <section class="panel midi" id="midiPanel" hidden><div class="cap">MIDI monitor<span class="mstat" id="mStat" role="status"></span></div>
+        <div class="row ctl mctl">
+          <select id="mIn" aria-label="MIDI input" title="Which MIDI input to watch"><option value="">All inputs</option></select>
+          <select id="mCh" aria-label="MIDI channel" title="Show one channel only"><option value="">All channels</option></select>
+          <label class="check" for="mfNote"><input id="mfNote" type="checkbox" checked> Notes</label>
+          <label class="check" for="mfCc"><input id="mfCc" type="checkbox" checked> Control</label>
+          <label class="check" for="mfBend"><input id="mfBend" type="checkbox" checked> Bend</label>
+          <label class="check" for="mfPress"><input id="mfPress" type="checkbox" checked> Pressure</label>
+          <label class="check" for="mfProg"><input id="mfProg" type="checkbox" checked> Program</label>
+          <label class="check" for="mfClock" title="Clock, start, stop and active sensing. The tempo is read whether or not they are listed."><input id="mfClock" type="checkbox"> Clock</label>
+          <label class="check" for="mfSysex" title="System Exclusive messages. The browser asks for extra permission."><input id="mfSysex" type="checkbox"> SysEx</label>
+          <button id="mPause" type="button" title="Stop adding lines to the list (the keyboard and readouts go on)">Pause</button><button id="mClear" type="button" title="Clear the list">Clear</button>
+        </div>
+        <div class="mbody">
+          <div class="mlog" id="mLog" role="log" aria-label="MIDI messages" tabindex="0"><p class="mempty" id="mEmpty">Play a note or turn a knob on your MIDI device.</p></div>
+          <div class="mside"><canvas id="mKeys" aria-label="Keys held down"></canvas>
+            <dl class="meas"><dt>Tempo</dt><dd id="mTempo">—</dd><dt>Last note</dt><dd id="mLast">—</dd><dt>Pitch bend</dt><dd id="mBend">—</dd><dt>Mod wheel</dt><dd id="mMod">—</dd><dt>Pressure</dt><dd id="mPress">—</dd></dl></div>
+        </div>
+      </section>
     </div>
   </div>
 </main>
-<footer class="credit"><div class="frow"><p class="disc">Works in Chrome, Edge and Safari. The audio never leaves your computer.</p><p class="line"><a class="kofi" href="https://ko-fi.com/optfx">Support OPT-FX on Ko-fi</a><span class="sep">·</span><a class="kofi home" href="https://opt-fx.com/" target="_blank" rel="noopener" title="All the OPT-FX apps">More apps at opt-fx.com</a><span class="sep">·</span><span>Made by OPT</span><span class="ver" title="Build 10">v0.5</span><a class="homelogo" href="https://opt-fx.com/" target="_blank" rel="noopener" title="OPT-FX home" aria-label="OPT-FX home"><svg viewBox="0 0 400 400" role="img" aria-label="OPT logo: a striped sun"><defs><mask id="sunmaskf"><rect width="400" height="400" fill="#fff"/><rect y="224" width="400" height="8"/><rect y="262" width="400" height="13"/><rect y="302" width="400" height="18"/><rect y="344" width="400" height="24"/></mask></defs><circle cx="200" cy="200" r="196" fill="#FF8A1F" mask="url(#sunmaskf)"/></svg></a></p></div></footer>
+<footer class="credit"><div class="frow"><p class="disc">Works in Chrome, Edge and Safari. The audio never leaves your computer.</p><p class="line"><a class="kofi" href="https://ko-fi.com/optfx">Support OPT-FX on Ko-fi</a><span class="sep">·</span><a class="kofi home" href="https://opt-fx.com/" target="_blank" rel="noopener" title="All the OPT-FX apps">More apps at opt-fx.com</a><span class="sep">·</span><span>Made by OPT</span><span class="ver" title="Build 11">v0.6</span><a class="homelogo" href="https://opt-fx.com/" target="_blank" rel="noopener" title="OPT-FX home" aria-label="OPT-FX home"><svg viewBox="0 0 400 400" role="img" aria-label="OPT logo: a striped sun"><defs><mask id="sunmaskf"><rect width="400" height="400" fill="#fff"/><rect y="224" width="400" height="8"/><rect y="262" width="400" height="13"/><rect y="302" width="400" height="18"/><rect y="344" width="400" height="24"/></mask></defs><circle cx="200" cy="200" r="196" fill="#FF8A1F" mask="url(#sunmaskf)"/></svg></a></p></div></footer>
 <script>
 // ---------- App: offline use, install offer, window size, update note ----------
 try {
@@ -571,6 +617,398 @@ function knob(host, opts) {
     draw();
   }, el: w };
 }
+
+// src/midi.js
+var NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+var midiNote = (n) => `${NOTES[n % 12]}${Math.floor(n / 12) - 1}`;
+var CC = { 0: "Bank select", 1: "Mod wheel", 2: "Breath", 4: "Foot pedal", 5: "Portamento time", 6: "Data entry", 7: "Volume", 8: "Balance", 10: "Pan", 11: "Expression", 32: "Bank select LSB", 38: "Data entry LSB", 64: "Sustain", 65: "Portamento", 66: "Sostenuto", 67: "Soft pedal", 68: "Legato", 71: "Resonance", 72: "Release", 73: "Attack", 74: "Cutoff", 75: "Decay", 91: "Reverb", 93: "Chorus", 96: "Data increment", 97: "Data decrement", 98: "NRPN LSB", 99: "NRPN MSB", 100: "RPN LSB", 101: "RPN MSB", 120: "All sound off", 121: "Reset controllers", 122: "Local control", 123: "All notes off", 124: "Omni off", 125: "Omni on", 126: "Mono on", 127: "Poly on" };
+var MAKER = { 1: "Sequential", 4: "Moog", 16: "Oberheim", 33: "Kawai", 64: "Kawai", 65: "Roland", 66: "Korg", 67: "Yamaha", 68: "Casio", 71: "Akai", 125: "Educational use", 126: "Universal non-real-time", 127: "Universal real-time" };
+var hex = (d, max = 12) => {
+  const s = Array.from(d.slice(0, max), (b) => b.toString(16).toUpperCase().padStart(2, "0")).join(" ");
+  return d.length > max ? `${s} \u2026 (${d.length} bytes)` : s;
+};
+var SYS = { 241: "Time code", 242: "Song position", 243: "Song select", 246: "Tune request", 248: "Clock", 250: "Start", 251: "Continue", 252: "Stop", 254: "Active sensing", 255: "System reset" };
+function decode(d) {
+  const s = d[0], hx = hex(d);
+  if (s >= 240) {
+    if (s === 240) {
+      const id = d[1], name = MAKER[id] || (id === 0 ? "extended ID" : `ID ${id.toString(16).toUpperCase().padStart(2, "0")}`);
+      return { kind: "sysex", type: "SysEx", text: `${name}, ${d.length} bytes`, hex: hx };
+    }
+    const t = SYS[s] || "System";
+    let text = "";
+    if (s === 242) text = `position ${d[1] | d[2] << 7}`;
+    else if (s === 243) text = `song ${d[1] + 1}`;
+    return { kind: s === 248 ? "clock" : s === 250 || s === 251 || s === 252 ? "transport" : s === 254 ? "sense" : "sys", type: t, text, hex: hx };
+  }
+  const ch = (s & 15) + 1, a = d[1], b = d[2];
+  switch (s & 240) {
+    case 144:
+      if (b > 0) return { kind: "noteon", ch, note: a, vel: b, type: "Note on", text: `${midiNote(a)} (${a})  velocity ${b}`, hex: hx };
+    // a note on with velocity 0 is a note off
+    case 128:
+      return { kind: "noteoff", ch, note: a, vel: b, type: "Note off", text: `${midiNote(a)} (${a})${s >= 144 ? "" : `  velocity ${b}`}`, hex: hx };
+    case 160:
+      return { kind: "poly", ch, note: a, value: b, type: "Key pressure", text: `${midiNote(a)} (${a})  ${b}`, hex: hx };
+    case 176:
+      return { kind: "cc", ch, cc: a, value: b, type: "Control", text: `${a}${CC[a] ? ` ${CC[a]}` : ""}  ${b}`, hex: hx };
+    case 192:
+      return { kind: "program", ch, value: a, type: "Program", text: `${a + 1}  (${a})`, hex: hx };
+    case 208:
+      return { kind: "pressure", ch, value: a, type: "Pressure", text: `${a}`, hex: hx };
+    case 224: {
+      const v = (b << 7 | a) - 8192;
+      return { kind: "bend", ch, value: v, type: "Pitch bend", text: `${v > 0 ? "+" : ""}${v}  (${(v / 8192 * 100).toFixed(0)}%)`, hex: hx };
+    }
+  }
+  return { kind: "sys", type: "Unknown", text: "", hex: hx };
+}
+var GROUPS = { noteon: "note", noteoff: "note", cc: "cc", bend: "bend", pressure: "press", poly: "press", program: "prog", sysex: "sysex", clock: "clock", transport: "clock", sense: "clock", sys: "clock" };
+var Tempo = class {
+  constructor() {
+    this.t = [];
+    this.last = 0;
+  }
+  tick(ms) {
+    this.t.push(ms);
+    if (this.t.length > 49) this.t.shift();
+    this.last = ms;
+  }
+  bpm(now) {
+    const n = this.t.length;
+    if (n < 13 || now - this.last > 1e3) return null;
+    const span = this.t[n - 1] - this.t[0];
+    return span > 0 ? 6e4 * ((n - 1) / 24) / span : null;
+  }
+  reset() {
+    this.t = [];
+    this.last = 0;
+  }
+};
+
+// src/midiui.js
+var $ = (id) => document.getElementById(id);
+var MAXROWS = 400;
+var LO = 21;
+var HI = 108;
+var MI = { access: null, sysex: false, open: false, paused: false, t0: performance.now(), queue: [], held: /* @__PURE__ */ new Map(), tempo: new Tempo(), keysDirty: true, last: null, bend: null, mod: null, press: null, text: 0, rows: 0, count: 0, ports: 0 };
+window.__midi = MI;
+var mpanel = $("midiPanel");
+var btn = $("midiBtn");
+var logEl = $("mLog");
+var keys = $("mKeys");
+var say = (t) => {
+  $("mStat").textContent = t;
+};
+var chOpt = $("mCh");
+for (let i = 1; i <= 16; i++) chOpt.insertAdjacentHTML("beforeend", `<option value="${i}">Channel ${i}</option>`);
+var FILTER = { note: "mfNote", cc: "mfCc", bend: "mfBend", press: "mfPress", prog: "mfProg", clock: "mfClock", sysex: "mfSysex" };
+var on = (g) => $(FILTER[g]).checked;
+var supported = typeof navigator !== "undefined" && !!navigator.requestMIDIAccess;
+async function getAccess(sysex) {
+  if (!supported) {
+    say("This browser has no Web MIDI. Use Chrome or Edge.");
+    return false;
+  }
+  try {
+    MI.access = await navigator.requestMIDIAccess({ sysex });
+    MI.sysex = sysex;
+    MI.access.onstatechange = refresh;
+    refresh();
+    return true;
+  } catch (e) {
+    say(sysex ? "SysEx was not allowed, so it stays off." : "MIDI was blocked. Allow it in the browser's site settings.");
+    return false;
+  }
+}
+function refresh() {
+  if (!MI.access) return;
+  const sel = $("mIn"), keep = sel.value, ins = [...MI.access.inputs.values()].filter((i) => i.state !== "disconnected");
+  sel.innerHTML = '<option value="">All inputs</option>' + ins.map((i) => `<option value="${i.id.replace(/"/g, "")}">${(i.name || "MIDI input").replace(/[<&]/g, " ")}</option>`).join("");
+  if ([...sel.options].some((o) => o.value === keep)) sel.value = keep;
+  MI.ports = ins.length;
+  for (const i of MI.access.inputs.values()) i.onmidimessage = MI.open ? (e) => onMsg(i, e) : null;
+  say(ins.length ? `${ins.length} input${ins.length > 1 ? "s" : ""}` : "No MIDI inputs found. Connect a device or a USB cable.");
+}
+function onMsg(port, e) {
+  const sel = $("mIn").value;
+  if (sel && port.id !== sel) return;
+  const d = e.data;
+  if (!d || !d.length) return;
+  const m = decode(d), cf = +$("mCh").value;
+  if (cf && m.ch && m.ch !== cf) return;
+  const ts = e.timeStamp || performance.now();
+  if (m.kind === "clock") MI.tempo.tick(ts);
+  else if (m.kind === "transport") {
+    if (m.type === "Start") MI.tempo.reset();
+    MI.running = m.type !== "Stop";
+  } else if (m.kind === "noteon") {
+    MI.held.set(m.note, m.vel);
+    MI.last = m;
+    MI.keysDirty = true;
+  } else if (m.kind === "noteoff") {
+    MI.held.delete(m.note);
+    MI.keysDirty = true;
+  } else if (m.kind === "bend") MI.bend = m.value;
+  else if (m.kind === "pressure") MI.press = m.value;
+  else if (m.kind === "cc" && m.cc === 1) MI.mod = m.value;
+  MI.count++;
+  if (!on(GROUPS[m.kind]) || MI.paused || MI.queue.length > 2e3) return;
+  MI.queue.push({ ...m, t: (ts - MI.t0) / 1e3, port: port.name || "" });
+}
+function addRows(now) {
+  if (!MI.queue.length) return;
+  const stick = logEl.scrollTop + logEl.clientHeight >= logEl.scrollHeight - 6, many = MI.ports > 1 && !$("mIn").value, frag = document.createDocumentFragment();
+  for (const m of MI.queue.splice(0)) {
+    const r = document.createElement("div");
+    r.className = `ml k-${m.kind}${many ? " many" : ""}`;
+    for (const [c, t] of [["t", m.t.toFixed(3)], ["p", m.port], ["c", m.ch ? `Ch ${m.ch}` : ""], ["ty", m.type], ["d", m.text], ["h", m.hex]]) {
+      const s = document.createElement("span");
+      s.className = c;
+      s.textContent = t;
+      r.appendChild(s);
+    }
+    frag.appendChild(r);
+    MI.rows++;
+  }
+  const e = $("mEmpty");
+  if (e) e.remove();
+  logEl.appendChild(frag);
+  while (MI.rows > MAXROWS && logEl.firstChild) {
+    logEl.removeChild(logEl.firstChild);
+    MI.rows--;
+  }
+  if (stick) logEl.scrollTop = logEl.scrollHeight;
+}
+$("mClear").onclick = () => {
+  logEl.innerHTML = '<p class="mempty" id="mEmpty">Play a note or turn a knob on your MIDI device.</p>';
+  MI.rows = 0;
+  MI.queue = [];
+  MI.t0 = performance.now();
+  MI.held.clear();
+  MI.keysDirty = true;
+  MI.count = 0;
+};
+$("mPause").onclick = () => {
+  MI.paused = !MI.paused;
+  $("mPause").textContent = MI.paused ? "Resume" : "Pause";
+};
+$("mfSysex").onchange = async () => {
+  if ($("mfSysex").checked && !MI.sysex) {
+    const ok = await getAccess(true);
+    if (!ok) $("mfSysex").checked = false;
+  }
+};
+for (const id of ["mIn", "mCh"]) $(id).onchange = () => {
+  MI.held.clear();
+  MI.keysDirty = true;
+};
+var isBlack = (n) => [1, 3, 6, 8, 10].includes(n % 12);
+function drawKeys() {
+  const c = keys, g = c.getContext("2d"), d = window.devicePixelRatio || 1, r = c.getBoundingClientRect();
+  const w = Math.max(60, Math.round(r.width * d)), h = Math.max(30, Math.round(r.height * d));
+  if (c.width !== w || c.height !== h) {
+    c.width = w;
+    c.height = h;
+  }
+  g.fillStyle = "#031210";
+  g.fillRect(0, 0, w, h);
+  let whites = 0;
+  for (let n = LO; n <= HI; n++) if (!isBlack(n)) whites++;
+  const kw = w / whites, pos = {};
+  let x = 0;
+  for (let n = LO; n <= HI; n++) if (!isBlack(n)) {
+    pos[n] = x;
+    x += kw;
+  }
+  for (let n = LO; n <= HI; n++) if (!isBlack(n)) {
+    const v = MI.held.get(n);
+    g.fillStyle = v ? `rgb(${Math.round(60 + v * 0.1)},${Math.round(150 + v * 0.45)},${Math.round(165 + v * 0.45)})` : "#cfe4dd";
+    g.fillRect(Math.round(pos[n]) + 1, 0, Math.max(1, Math.round(kw) - 1), h);
+  }
+  for (let n = LO; n <= HI; n++) if (isBlack(n)) {
+    const v = MI.held.get(n), bx = pos[n - 1] + kw * 0.68;
+    g.fillStyle = v ? "#4fd0e0" : "#10211f";
+    g.fillRect(Math.round(bx), 0, Math.round(kw * 0.64), Math.round(h * 0.62));
+  }
+}
+var tx = (id, t) => {
+  const e = $(id);
+  if (e.textContent !== t) e.textContent = t;
+};
+function readouts(now) {
+  const b = MI.tempo.bpm(now);
+  tx("mTempo", b === null ? "\u2014" : `${b.toFixed(1)} BPM${MI.running === false ? " \xB7 stopped" : ""}`);
+  tx("mLast", MI.last ? `${midiNote(MI.last.note)} (${MI.last.note}) \xB7 ${MI.last.vel}` : "\u2014");
+  tx("mBend", MI.bend === null ? "\u2014" : `${MI.bend > 0 ? "+" : ""}${(MI.bend / 8192 * 100).toFixed(0)} %`);
+  tx("mMod", MI.mod === null ? "\u2014" : String(MI.mod));
+  tx("mPress", MI.press === null ? "\u2014" : String(MI.press));
+}
+function loop(now) {
+  if (!MI.open) return;
+  addRows(now);
+  if (MI.keysDirty) {
+    drawKeys();
+    MI.keysDirty = false;
+  }
+  if (now - MI.text > 150) {
+    MI.text = now;
+    readouts(performance.now());
+  }
+  requestAnimationFrame(loop);
+}
+new ResizeObserver(() => {
+  MI.keysDirty = true;
+}).observe(keys);
+async function setOpen(v) {
+  MI.open = v;
+  mpanel.hidden = !v;
+  btn.setAttribute("aria-pressed", String(v));
+  document.body.classList.toggle("midi-on", v);
+  try {
+    localStorage.setItem("metrx_midi", v ? "1" : "");
+  } catch (e) {
+  }
+  if (v) {
+    MI.keysDirty = true;
+    MI.t0 = performance.now();
+    if (!MI.access) await getAccess(false);
+    else refresh();
+    requestAnimationFrame(loop);
+  } else if (MI.access) for (const i of MI.access.inputs.values()) i.onmidimessage = null;
+}
+btn.onclick = () => setOpen(!MI.open);
+if (!supported) {
+  btn.title = "Web MIDI needs Chrome or Edge";
+}
+try {
+  if (localStorage.getItem("metrx_midi") === "1") setOpen(true);
+} catch (e) {
+}
+
+// src/loud.js
+var K_SRC = `
+function kCoeffs(fs) {
+  const sh = (() => { const f0 = 1681.974450955533, G = 3.999843853973347, Q = 0.7071752369554196, K = Math.tan(Math.PI * f0 / fs), Vh = Math.pow(10, G / 20), Vb = Math.pow(Vh, 0.499666774155), a0 = 1 + K / Q + K * K;
+    return { b: [(Vh + Vb * K / Q + K * K) / a0, 2 * (K * K - Vh) / a0, (Vh - Vb * K / Q + K * K) / a0], a: [1, 2 * (K * K - 1) / a0, (1 - K / Q + K * K) / a0] }; })();
+  const hp = (() => { const f0 = 38.13547087602444, Q = 0.5003270373238773, K = Math.tan(Math.PI * f0 / fs), a0 = 1 + K / Q + K * K;
+    return { b: [1, -2, 1], a: [1, 2 * (K * K - 1) / a0, (1 - K / Q + K * K) / a0] }; })();
+  return [sh, hp];
+}
+class KFilter {
+  constructor(fs) { this.c = kCoeffs(fs); this.s = [[0, 0], [0, 0]]; }
+  step(x) { for (let k = 0; k < 2; k++) { const c = this.c[k], s = this.s[k], y = c.b[0] * x + s[0]; s[0] = c.b[1] * x - c.a[1] * y + s[1]; s[1] = c.b[2] * x - c.a[2] * y; x = y; } return x; }
+}
+class LoudBlock {
+  constructor(fs, emit) { this.f = [new KFilter(fs), new KFilter(fs)]; this.n = Math.round(fs * 0.1); this.c = 0; this.s = 0; this.emit = emit; }
+  run(l, r) {
+    const len = l ? l.length : 0;
+    for (let i = 0; i < len; i++) {
+      const a = this.f[0].step(l[i]); this.s += a * a;
+      if (r) { const b = this.f[1].step(r[i]); this.s += b * b; }
+      if (++this.c >= this.n) { this.emit(this.s / this.n); this.s = 0; this.c = 0; }
+    }
+  }
+}
+`;
+var { kCoeffs, KFilter, LoudBlock } = new Function(K_SRC + "\nreturn { kCoeffs, KFilter, LoudBlock };")();
+var WORKLET_SRC = K_SRC + `
+class MetrxLoud extends AudioWorkletProcessor {
+  constructor() { super(); this.b = new LoudBlock(sampleRate, (e) => this.port.postMessage(e)); }
+  process(inputs) { const c = inputs[0]; if (c && c.length) this.b.run(c[0], c[1]); return true; }
+}
+registerProcessor('metrx-loud', MetrxLoud);
+`;
+var LO2 = -70;
+var HI2 = 10;
+var BIN = 0.1;
+var NB = Math.round((HI2 - LO2) / BIN) + 1;
+var lufs = (e) => e > 0 ? -0.691 + 10 * Math.log10(e) : -Infinity;
+var binOf = (l) => Math.max(0, Math.min(NB - 1, Math.round((l - LO2) / BIN)));
+var LoudGate = class {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.z = [];
+    this.n = 0;
+    this.mom = -Infinity;
+    this.short = -Infinity;
+    this.hm = { c: new Float64Array(NB), e: new Float64Array(NB) };
+    this.hs = { c: new Float64Array(NB), e: new Float64Array(NB) };
+  }
+  push(e) {
+    this.z.push(e);
+    if (this.z.length > 30) this.z.shift();
+    this.n++;
+    const mean = (k) => {
+      let s = 0;
+      for (let i = this.z.length - k; i < this.z.length; i++) s += this.z[i];
+      return s / k;
+    };
+    if (this.z.length >= 4) {
+      const m = mean(4);
+      this.mom = lufs(m);
+      if (this.mom > LO2) {
+        const b = binOf(this.mom);
+        this.hm.c[b]++;
+        this.hm.e[b] += m;
+      }
+    }
+    if (this.z.length >= 30) {
+      const s = mean(30);
+      this.short = lufs(s);
+      if (this.short > LO2) {
+        const b = binOf(this.short);
+        this.hs.c[b]++;
+        this.hs.e[b] += s;
+      }
+    }
+  }
+  get seconds() {
+    return this.n / 10;
+  }
+  integrated() {
+    const h = this.hm;
+    let c = 0, e = 0;
+    for (let b = 0; b < NB; b++) {
+      c += h.c[b];
+      e += h.e[b];
+    }
+    if (!c) return -Infinity;
+    const thr = lufs(e / c) - 10;
+    c = 0;
+    e = 0;
+    for (let b = 0; b < NB; b++) if (LO2 + b * BIN > thr) {
+      c += h.c[b];
+      e += h.e[b];
+    }
+    return c ? lufs(e / c) : -Infinity;
+  }
+  range() {
+    const h = this.hs;
+    let c = 0, e = 0;
+    for (let b = 0; b < NB; b++) {
+      c += h.c[b];
+      e += h.e[b];
+    }
+    if (!c) return null;
+    const thr = lufs(e / c) - 20;
+    let tot = 0;
+    for (let b = 0; b < NB; b++) if (LO2 + b * BIN > thr) tot += h.c[b];
+    if (!tot) return null;
+    const at = (p) => {
+      const want = p * tot;
+      let acc = 0;
+      for (let b = 0; b < NB; b++) if (LO2 + b * BIN > thr) {
+        acc += h.c[b];
+        if (acc >= want) return LO2 + b * BIN;
+      }
+      return LO2;
+    };
+    return Math.max(0, at(0.95) - at(0.1));
+  }
+};
 
 // src/dsp.js
 function findTrigger(buf, total, pre, level, rising) {
@@ -837,7 +1275,7 @@ function spectrumPeak(db, binHz, lo, hi, floorDb = -80) {
 
 // src/app.js
 var PHOS = "#4fd0e0";
-var $ = (id) => document.getElementById(id);
+var $2 = (id) => document.getElementById(id);
 var TIMES = [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50];
 var VOLTS = [0.5, 0.25, 0.1, 0.05, 0.025, 0.01, 5e-3];
 var NBUF = 32768;
@@ -852,7 +1290,7 @@ var tm = () => TIMES[S.time];
 var vd = () => VOLTS[S.volts];
 var fmtT = (ms) => ms < 1 ? `${Math.round(ms * 1e3)} \xB5s` : `${ms} ms`;
 var fmtV = (v) => v >= 0.1 ? `${v} FS` : `${v * 1e3} mF`;
-var kRow = $("knobs");
+var kRow = $2("knobs");
 var stepKnob = (title, list, get, set, fmt) => {
   const k = knob(kRow, { step: 1 / (list.length - 1), title, lo: fmt(list[0]), hi: fmt(list[list.length - 1]), fmt: (v) => fmt(list[Math.round(v * (list.length - 1))]), onInput: (v) => {
     set(Math.round(v * (list.length - 1)));
@@ -893,13 +1331,13 @@ async function devices(ask) {
       s.getTracks().forEach((t) => t.stop());
     }
     const list = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "audioinput");
-    const keep = $("dev").value;
-    $("dev").innerHTML = "";
-    if (!list.length) $("dev").append(new Option("Default input", ""));
-    list.forEach((d, i) => $("dev").append(new Option(d.label || `Input ${i + 1}`, d.deviceId)));
-    if (keep) $("dev").value = keep;
+    const keep = $2("dev").value;
+    $2("dev").innerHTML = "";
+    if (!list.length) $2("dev").append(new Option("Default input", ""));
+    list.forEach((d, i) => $2("dev").append(new Option(d.label || `Input ${i + 1}`, d.deviceId)));
+    if (keep) $2("dev").value = keep;
   } catch (e) {
-    $("inNote").textContent = "No audio input available: " + (e.message || e.name);
+    $2("inNote").textContent = "No audio input available: " + (e.message || e.name);
   }
 }
 function context() {
@@ -923,6 +1361,7 @@ function wire(srcL, srcR) {
   mute.connect(ctx.destination);
   S.an.forEach((a) => a.connect(mute));
   S.nodes = [mute, ...S.an];
+  S.mute = mute;
   if (srcR) {
     srcL.connect(S.an[0]);
     srcR.connect(S.an[1]);
@@ -930,14 +1369,16 @@ function wire(srcL, srcR) {
     srcL.connect(S.an[0]);
     srcL.connect(S.an[1]);
   }
+  loudAttach(ctx, srcL, srcR);
   S.lock.reset();
   S.period = 0;
   S.mono = !srcR;
   resetMeters();
   S.have = true;
-  $("mSr").textContent = `${ctx.sampleRate} Hz`;
+  $2("mSr").textContent = `${ctx.sampleRate} Hz`;
 }
 function dropNodes() {
+  LD.token++;
   if (S.nodes) {
     S.nodes.forEach((n) => {
       try {
@@ -979,7 +1420,7 @@ async function listen() {
   try {
     const ctx = context();
     stopSource(false);
-    S.stream = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: $("dev").value ? { exact: $("dev").value } : void 0, channelCount: { ideal: 2 }, echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    S.stream = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: $2("dev").value ? { exact: $2("dev").value } : void 0, channelCount: { ideal: 2 }, echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
     await devices(false);
     const src = ctx.createMediaStreamSource(S.stream);
     S.msrc = src;
@@ -987,27 +1428,27 @@ async function listen() {
     if (n >= 2) {
       const sp = ctx.createChannelSplitter(2);
       src.connect(sp);
-      wire({ connect: (d) => sp.connect(d, 0) }, { connect: (d) => sp.connect(d, 1) });
+      wire({ connect: (d, _o, i = 0) => sp.connect(d, 0, i) }, { connect: (d, _o, i = 0) => sp.connect(d, 1, i) });
       S.splitter = sp;
       S.nodes.push(sp);
     } else wire(src, null);
-    $("inNote").textContent = `Listening: ${S.stream.getAudioTracks()[0].label || "audio input"} (${n === 1 ? "mono" : "stereo"}).`;
-    $("listen").textContent = "Stop";
-    $("listen").dataset.on = "1";
-    $("demoBtn").dataset.on = "";
+    $2("inNote").textContent = `Listening: ${S.stream.getAudioTracks()[0].label || "audio input"} (${n === 1 ? "mono" : "stereo"}).`;
+    $2("listen").textContent = "Stop";
+    $2("listen").dataset.on = "1";
+    $2("demoBtn").dataset.on = "";
   } catch (e) {
-    $("inNote").textContent = "Could not open the input: " + (e.message || e.name);
+    $2("inNote").textContent = "Could not open the input: " + (e.message || e.name);
   }
 }
 function demo() {
   const ctx = context();
   stopSource(false);
-  const hz = Math.max(20, Math.min(8e3, +$("demoHz").value || 220)), r = +$("demoR").value;
+  const hz = Math.max(20, Math.min(8e3, +$2("demoHz").value || 220)), r = +$2("demoR").value;
   const a = ctx.createOscillator();
-  if ($("demoWave").value === "complex") a.setPeriodicWave(ctx.createPeriodicWave(new Float32Array([0, 0.5 * Math.sin(0), -0.45 * Math.sin(1.9), 0.3 * Math.cos(0.4) * 0 + 0.3 * -Math.sin(0.4), 0, 0.2 * -Math.sin(2.6)]).map((v, i) => i ? v : 0), new Float32Array([0, 0.5, 0.45 * Math.cos(1.9), 0.3 * Math.cos(0.4), 0, 0.2 * Math.cos(2.6)])));
-  else a.type = $("demoWave").value;
+  if ($2("demoWave").value === "complex") a.setPeriodicWave(ctx.createPeriodicWave(new Float32Array([0, 0.5 * Math.sin(0), -0.45 * Math.sin(1.9), 0.3 * Math.cos(0.4) * 0 + 0.3 * -Math.sin(0.4), 0, 0.2 * -Math.sin(2.6)]).map((v, i) => i ? v : 0), new Float32Array([0, 0.5, 0.45 * Math.cos(1.9), 0.3 * Math.cos(0.4), 0, 0.2 * Math.cos(2.6)])));
+  else a.type = $2("demoWave").value;
   a.frequency.value = hz;
-  const lvl = Math.pow(10, +$("demoLvl").value / 20), ga = ctx.createGain();
+  const lvl = Math.pow(10, +$2("demoLvl").value / 20), ga = ctx.createGain();
   ga.gain.value = lvl;
   a.connect(ga);
   const nodes = [a, ga];
@@ -1027,43 +1468,43 @@ function demo() {
   S.demo = nodes;
   S.demoGains = [ga, nodes.length > 2 ? nodes[nodes.length - 1] : null];
   wire(ga, right);
-  $("inNote").textContent = "Showing the built-in test signal.";
-  $("demoBtn").dataset.on = "1";
-  $("listen").textContent = "Listen";
-  $("listen").dataset.on = "";
+  $2("inNote").textContent = "Showing the built-in test signal.";
+  $2("demoBtn").dataset.on = "1";
+  $2("listen").textContent = "Listen";
+  $2("listen").dataset.on = "";
 }
-$("listen").onclick = () => {
-  if ($("listen").dataset.on) {
+$2("listen").onclick = () => {
+  if ($2("listen").dataset.on) {
     stopSource();
-    $("listen").textContent = "Listen";
-    $("listen").dataset.on = "";
-    $("inNote").textContent = "Stopped.";
+    $2("listen").textContent = "Listen";
+    $2("listen").dataset.on = "";
+    $2("inNote").textContent = "Stopped.";
   } else listen();
 };
-$("demoBtn").onclick = () => {
-  $("demoRow").hidden = false;
+$2("demoBtn").onclick = () => {
+  $2("demoRow").hidden = false;
   demo();
 };
-$("demoLvl").onchange = () => {
+$2("demoLvl").onchange = () => {
   if (S.demo && S.demoGains) {
-    const v = Math.pow(10, +$("demoLvl").value / 20), t = S.ctx.currentTime;
+    const v = Math.pow(10, +$2("demoLvl").value / 20), t = S.ctx.currentTime;
     for (const g of S.demoGains) if (g) g.gain.setTargetAtTime(v, t, 5e-3);
   }
 };
-for (const id of ["demoWave", "demoHz", "demoR"]) $(id).onchange = () => {
-  if ($("demoBtn").dataset.on) demo();
+for (const id of ["demoWave", "demoHz", "demoR"]) $2(id).onchange = () => {
+  if ($2("demoBtn").dataset.on) demo();
 };
 devices(false);
-var setRun = (on) => {
-  S.run = on;
+var setRun = (on2) => {
+  S.run = on2;
   S.armed = false;
-  $("run").textContent = on ? "Stop" : "Run";
+  $2("run").textContent = on2 ? "Stop" : "Run";
 };
-$("run").onclick = () => setRun(!S.run);
-$("single").onclick = () => {
+$2("run").onclick = () => setRun(!S.run);
+$2("single").onclick = () => {
   S.armed = true;
   S.run = true;
-  $("run").textContent = "Stop";
+  $2("run").textContent = "Stop";
 };
 document.addEventListener("keydown", (e) => {
   if (e.code === "Space" && !/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.target.tagName)) {
@@ -1071,8 +1512,8 @@ document.addEventListener("keydown", (e) => {
     setRun(!S.run);
   }
 });
-$("snap").onclick = () => {
-  const g = $("grid"), t = $("trace"), c = document.createElement("canvas");
+$2("snap").onclick = () => {
+  const g = $2("grid"), t = $2("trace"), c = document.createElement("canvas");
   c.width = g.width;
   c.height = g.height;
   const x = c.getContext("2d");
@@ -1086,8 +1527,8 @@ $("snap").onclick = () => {
     setTimeout(() => URL.revokeObjectURL(a.href), 2e3);
   });
 };
-var gridC = $("grid");
-var traceC = $("trace");
+var gridC = $2("grid");
+var traceC = $2("trace");
 var g2 = gridC.getContext("2d");
 var t2 = traceC.getContext("2d");
 var W = 0;
@@ -1095,7 +1536,7 @@ var H = 0;
 var dpr = 1;
 function resize() {
   dpr = window.devicePixelRatio || 1;
-  const r = $("screen").getBoundingClientRect();
+  const r = $2("screen").getBoundingClientRect();
   W = Math.max(50, Math.round(r.width * dpr));
   H = Math.max(40, Math.round(r.height * dpr));
   for (const c of [gridC, traceC]) {
@@ -1201,9 +1642,9 @@ function plotXY(l, r) {
   t2.shadowBlur = 0;
 }
 function hud(trig, locked) {
-  const mode = $("mode").value, st = !S.have ? "NO INPUT" : S.armed ? "ARMED" : !S.run ? "STOP" : trig === false ? "NO TRIG" : locked ? "LOCK" : "TRIG";
+  const mode = $2("mode").value, st = !S.have ? "NO INPUT" : S.armed ? "ARMED" : !S.run ? "STOP" : trig === false ? "NO TRIG" : locked ? "LOCK" : "TRIG";
   const left = mode === "XY" ? `X-Y  ${fmtV(vd())}/div` : `${fmtT(tm())}/div   ${fmtV(vd())}/div`;
-  $("hud").innerHTML = `<span>${left}</span><span class="st${st === "STOP" || st === "NO INPUT" ? " stop" : ""}">${st}</span>`;
+  $2("hud").innerHTML = `<span>${left}</span><span class="st${st === "STOP" || st === "NO INPUT" ? " stop" : ""}">${st}</span>`;
 }
 function frame(ts) {
   S.frame = requestAnimationFrame(frame);
@@ -1219,18 +1660,18 @@ function frame(ts) {
     S.an[1].getFloatTimeDomainData(S.buf[1]);
     S.fresh = true;
   } else if (!S.fresh) return;
-  const sr = S.ctx.sampleRate, mode = $("mode").value, total = Math.min(NBUF - 8, sr * tm() / 1e3 * DX), src = S.buf[$("trigSrc").value === "R" ? 1 : 0];
+  const sr = S.ctx.sampleRate, mode = $2("mode").value, total = Math.min(NBUF - 8, sr * tm() / 1e3 * DX), src = S.buf[$2("trigSrc").value === "R" ? 1 : 0];
   let trig = true, start = NBUF - total, found = null, locked = false;
   const lead = Math.round(total * PRE);
   if (!S.run && S.last) {
     found = S.last.anchor - lead;
     locked = S.last.locked;
   } else {
-    if ($("trigMode").value === "lock" && S.period > 0) {
+    if ($2("trigMode").value === "lock" && S.period > 0) {
       found = S.lock.step(src, total, PRE, S.period);
       locked = found !== null;
     }
-    if (found === null) found = findTrigger(src, total, PRE, S.level, $("trigEdge").value === "up");
+    if (found === null) found = findTrigger(src, total, PRE, S.level, $2("trigEdge").value === "up");
   }
   if (found !== null) start = found;
   else trig = false;
@@ -1241,13 +1682,13 @@ function frame(ts) {
     }
     S.armed = false;
     S.run = false;
-    $("run").textContent = "Run";
-  } else if (found === null && $("trigMode").value === "normal" && S.last) {
+    $2("run").textContent = "Run";
+  } else if (found === null && $2("trigMode").value === "normal" && S.last) {
     start = S.last.anchor - lead;
     trig = false;
   }
   if (found !== null && S.run) S.last = { anchor: found + lead, locked };
-  if ($("persist").checked) {
+  if ($2("persist").checked) {
     t2.globalCompositeOperation = "destination-out";
     t2.fillStyle = "rgba(0,0,0,.18)";
     t2.fillRect(0, 0, W, H);
@@ -1281,13 +1722,13 @@ function stats(buf) {
   S.period = a && a.pp >= 2e-3 ? estimatePeriod(buf, sr) : 0;
   if (!S.period) S.lock.reset();
   if (!a || a.pp < 2e-3) {
-    for (const id of ["mPP", "mPk", "mRms"]) $(id).textContent = "\u2014";
+    for (const id of ["mPP", "mPk", "mRms"]) $2(id).textContent = "\u2014";
     tunerUpdate(0);
     return;
   }
-  $("mPP").textContent = `${a.pp.toFixed(3)} FS`;
-  $("mPk").textContent = `${(20 * Math.log10(a.peak)).toFixed(1)} dBFS`;
-  $("mRms").textContent = `${(20 * Math.log10(a.rms)).toFixed(1)} dBFS`;
+  $2("mPP").textContent = `${a.pp.toFixed(3)} FS`;
+  $2("mPk").textContent = `${(20 * Math.log10(a.peak)).toFixed(1)} dBFS`;
+  $2("mRms").textContent = `${(20 * Math.log10(a.rms)).toFixed(1)} dBFS`;
   const hzP = S.period > 0 ? sr / S.period : 0;
   const hz = a.hz > 0 && (!hzP || Math.abs(a.hz / hzP - 1) < 0.03) ? a.hz : hzP;
   a.hz = hz;
@@ -1297,7 +1738,7 @@ var G = { ctx: null, cur: null, sink: "", on: false, bufs: {} };
 window.__gen = G;
 var gTone = { sine: "sine", square: "square", triangle: "triangle", saw: "sawtooth" };
 var gHzMax = () => Math.floor(0.45 * (G.ctx ? G.ctx.sampleRate : 44100));
-var gLevel = () => Math.pow(10, +$("gLvl").value / 20);
+var gLevel = () => Math.pow(10, +$2("gLvl").value / 20);
 function gNoise(kind, sr) {
   const n = Math.round(sr * 6), b = G.ctx.createBuffer(1, n, sr), x = b.getChannelData(0);
   let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
@@ -1349,7 +1790,7 @@ function gBuffer(kind) {
 }
 var gUnit = (kind) => kind === "white" || kind === "pink" ? 0.7071 / 0.25 : 1;
 function gChans(cur) {
-  const v = $("gCh").value, t = G.ctx.currentTime;
+  const v = $2("gCh").value, t = G.ctx.currentTime;
   if (cur.gl) {
     cur.gl.gain.setTargetAtTime(v === "R" ? 0 : 1, t, 0.01);
     cur.gr.gain.setTargetAtTime(v === "L" ? 0 : 1, t, 0.01);
@@ -1373,7 +1814,7 @@ function gGraph(kind) {
     const src = gTone[kind] ? ctx.createOscillator() : ctx.createBufferSource();
     if (gTone[kind]) {
       src.type = gTone[kind];
-      src.frequency.value = Math.max(20, Math.min(gHzMax(), +$("gHz").value || 1e3));
+      src.frequency.value = Math.max(20, Math.min(gHzMax(), +$2("gHz").value || 1e3));
     } else {
       src.buffer = gBuffer(kind);
       src.loop = true;
@@ -1406,16 +1847,16 @@ function gRetire(cur) {
   }, 150);
 }
 function gSay() {
-  const kind = $("gSig").value, lv = `${$("gLvl").value} dBFS`, ch = kind === "lr" ? "" : $("gCh").value === "both" ? ", both channels" : $("gCh").value === "L" ? ", left only" : ", right only";
-  const name = { sine: `${+$("gHz").value || 1e3} Hz sine`, square: `${+$("gHz").value || 1e3} Hz square`, triangle: `${+$("gHz").value || 1e3} Hz triangle`, saw: `${+$("gHz").value || 1e3} Hz saw`, sweep: "sweep, 20 Hz to 20 kHz, every 10 s", white: "white noise", pink: "pink noise", impulse: "impulse, once a second", lr: "1 kHz, left then right then both" }[kind];
-  $("gNote").textContent = G.on ? `Playing ${name}, ${lv}${ch}.` : "Stopped.";
-  $("gNote").classList.toggle("warn", G.on && (kind === "white" || kind === "pink") && +$("gLvl").value > -12);
+  const kind = $2("gSig").value, lv = `${$2("gLvl").value} dBFS`, ch = kind === "lr" ? "" : $2("gCh").value === "both" ? ", both channels" : $2("gCh").value === "L" ? ", left only" : ", right only";
+  const name = { sine: `${+$2("gHz").value || 1e3} Hz sine`, square: `${+$2("gHz").value || 1e3} Hz square`, triangle: `${+$2("gHz").value || 1e3} Hz triangle`, saw: `${+$2("gHz").value || 1e3} Hz saw`, sweep: "sweep, 20 Hz to 20 kHz, every 10 s", white: "white noise", pink: "pink noise", impulse: "impulse, once a second", lr: "1 kHz, left then right then both" }[kind];
+  $2("gNote").textContent = G.on ? `Playing ${name}, ${lv}${ch}.` : "Stopped.";
+  $2("gNote").classList.toggle("warn", G.on && (kind === "white" || kind === "pink") && +$2("gLvl").value > -12);
 }
 function gSync() {
-  const kind = $("gSig").value;
-  $("gHz").disabled = $("gPre").disabled = !gTone[kind];
-  $("gCh").disabled = kind === "lr";
-  $("gLvlV").textContent = `${$("gLvl").value} dBFS`;
+  const kind = $2("gSig").value;
+  $2("gHz").disabled = $2("gPre").disabled = !gTone[kind];
+  $2("gCh").disabled = kind === "lr";
+  $2("gLvlV").textContent = `${$2("gLvl").value} dBFS`;
   gSay();
 }
 async function gPlay() {
@@ -1423,8 +1864,8 @@ async function gPlay() {
     G.on = false;
     gRetire(G.cur);
     G.cur = null;
-    $("gPlay").textContent = "Play";
-    $("gPlay").dataset.on = "";
+    $2("gPlay").textContent = "Play";
+    $2("gPlay").dataset.on = "";
     gSay();
     setTimeout(() => {
       if (!G.on && G.ctx) G.ctx.suspend();
@@ -1438,9 +1879,9 @@ async function gPlay() {
   }
   await G.ctx.resume();
   G.on = true;
-  G.cur = gGraph($("gSig").value);
-  $("gPlay").textContent = "Stop";
-  $("gPlay").dataset.on = "1";
+  G.cur = gGraph($2("gSig").value);
+  $2("gPlay").textContent = "Stop";
+  $2("gPlay").dataset.on = "1";
   gSay();
   gOutputs();
 }
@@ -1450,68 +1891,68 @@ function gRestart() {
     return;
   }
   const old = G.cur;
-  G.cur = gGraph($("gSig").value);
+  G.cur = gGraph($2("gSig").value);
   gRetire(old);
   gSync();
 }
-$("gPlay").onclick = gPlay;
-$("gSig").onchange = gRestart;
-$("gHz").onchange = $("gHz").oninput = () => {
-  const v = +$("gHz").value;
+$2("gPlay").onclick = gPlay;
+$2("gSig").onchange = gRestart;
+$2("gHz").onchange = $2("gHz").oninput = () => {
+  const v = +$2("gHz").value;
   if (G.on && G.cur && gTone[G.cur.kind] && v >= 20 && v <= gHzMax()) G.cur.src.frequency.setTargetAtTime(v, G.ctx.currentTime, 5e-3);
   gSay();
 };
-$("gHz").addEventListener("blur", () => {
-  const v = Math.max(20, Math.min(gHzMax(), +$("gHz").value || 1e3));
-  $("gHz").value = v;
+$2("gHz").addEventListener("blur", () => {
+  const v = Math.max(20, Math.min(gHzMax(), +$2("gHz").value || 1e3));
+  $2("gHz").value = v;
   if (G.on && G.cur && gTone[G.cur.kind]) G.cur.src.frequency.setTargetAtTime(v, G.ctx.currentTime, 5e-3);
   gSay();
 });
-$("gPre").onchange = () => {
-  const v = +$("gPre").value;
+$2("gPre").onchange = () => {
+  const v = +$2("gPre").value;
   if (!v) return;
-  $("gHz").value = Math.min(v, gHzMax());
-  $("gPre").value = "";
-  if (G.on && G.cur && gTone[G.cur.kind]) G.cur.src.frequency.setTargetAtTime(+$("gHz").value, G.ctx.currentTime, 5e-3);
+  $2("gHz").value = Math.min(v, gHzMax());
+  $2("gPre").value = "";
+  if (G.on && G.cur && gTone[G.cur.kind]) G.cur.src.frequency.setTargetAtTime(+$2("gHz").value, G.ctx.currentTime, 5e-3);
   gSay();
 };
-$("gLvl").oninput = () => {
-  $("gLvlV").textContent = `${$("gLvl").value} dBFS`;
+$2("gLvl").oninput = () => {
+  $2("gLvlV").textContent = `${$2("gLvl").value} dBFS`;
   if (G.on && G.cur) {
     G.cur.level = gLevel() * gUnit(G.cur.kind);
     G.cur.master.gain.setTargetAtTime(G.cur.level, G.ctx.currentTime, 0.01);
   }
   gSay();
 };
-$("gCh").onchange = () => {
+$2("gCh").onchange = () => {
   if (G.on && G.cur) gChans(G.cur);
   gSay();
 };
 async function gOutputs() {
   if (!window.AudioContext || !AudioContext.prototype.setSinkId) {
-    $("gOut").hidden = $("gOutL").hidden = true;
+    $2("gOut").hidden = $2("gOutL").hidden = true;
     return;
   }
   try {
-    const outs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "audiooutput" && d.deviceId !== "default"), keep = G.sink, sel = $("gOut");
+    const outs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "audiooutput" && d.deviceId !== "default"), keep = G.sink, sel = $2("gOut");
     sel.replaceChildren(new Option("Default output", ""));
     outs.forEach((d, i) => sel.append(new Option(d.label || `Output ${i + 1}`, d.deviceId)));
     sel.value = outs.some((d) => d.deviceId === keep) ? keep : "";
   } catch {
   }
 }
-$("gOut").onchange = () => {
-  G.sink = $("gOut").value;
+$2("gOut").onchange = () => {
+  G.sink = $2("gOut").value;
   if (G.ctx && G.ctx.setSinkId) G.ctx.setSinkId(G.sink).catch(() => {
-    $("gNote").textContent = "That output could not be used.";
+    $2("gNote").textContent = "That output could not be used.";
   });
 };
 if (navigator.mediaDevices) navigator.mediaDevices.addEventListener?.("devicechange", gOutputs);
 gOutputs();
 gSync();
 var T = { a4: 440, hist: [], recent: [], live: false };
-var tg = $("tgauge");
-var td = $("tdrift");
+var tg = $2("tgauge");
+var td = $2("tdrift");
 var dprOf = () => window.devicePixelRatio || 1;
 function fitCanvas(c) {
   const d = dprOf(), r = c.getBoundingClientRect();
@@ -1582,7 +2023,7 @@ function drawDrift() {
 function tunerUpdate(hz) {
   if (!hz) {
     T.recent.length = 0;
-    for (const id of ["mHz", "mNote", "mCents", "tTarget", "tOff"]) $(id).textContent = "\u2014";
+    for (const id of ["mHz", "mNote", "mCents", "tTarget", "tOff"]) $2(id).textContent = "\u2014";
     drawGauge(null);
     if (T.live || T.hist.length) {
       T.hist.push(null);
@@ -1593,23 +2034,23 @@ function tunerUpdate(hz) {
     T.recent.push(hz);
     if (T.recent.length > 3) T.recent.shift();
     const m = [...T.recent].sort((x, y) => x - y)[T.recent.length >> 1], n = noteName(m, T.a4), off = m - n.target;
-    $("mHz").textContent = m >= 999.95 ? `${(m / 1e3).toFixed(3)} kHz` : `${m.toFixed(1)} Hz`;
-    $("mNote").textContent = n.name;
-    $("mCents").textContent = `${n.cents >= 0 ? "+" : "\u2212"}${Math.abs(n.cents)} \xA2`;
-    $("tTarget").textContent = n.target >= 999.95 ? `${(n.target / 1e3).toFixed(3)} kHz` : `${n.target.toFixed(2)} Hz`;
-    $("tOff").textContent = `${off >= 0 ? "+" : "\u2212"}${Math.abs(off).toFixed(2)} Hz`;
-    $("mCents").dataset.ok = Math.abs(n.exact) <= 5 ? "1" : "";
+    $2("mHz").textContent = m >= 999.95 ? `${(m / 1e3).toFixed(3)} kHz` : `${m.toFixed(1)} Hz`;
+    $2("mNote").textContent = n.name;
+    $2("mCents").textContent = `${n.cents >= 0 ? "+" : "\u2212"}${Math.abs(n.cents)} \xA2`;
+    $2("tTarget").textContent = n.target >= 999.95 ? `${(n.target / 1e3).toFixed(3)} kHz` : `${n.target.toFixed(2)} Hz`;
+    $2("tOff").textContent = `${off >= 0 ? "+" : "\u2212"}${Math.abs(off).toFixed(2)} Hz`;
+    $2("mCents").dataset.ok = Math.abs(n.exact) <= 5 ? "1" : "";
     drawGauge(n.exact);
     T.hist.push(n.exact);
   }
   while (T.hist.length > 120) T.hist.shift();
   drawDrift();
 }
-$("tRef").onchange = () => {
-  T.a4 = +$("tRef").value;
+$2("tRef").onchange = () => {
+  T.a4 = +$2("tRef").value;
   T.recent.length = 0;
 };
-$("tClear").onclick = () => {
+$2("tClear").onclick = () => {
   T.hist = [];
   drawDrift();
 };
@@ -1620,16 +2061,16 @@ var specAvg = new Float32Array(SN / 2 + 1).fill(-140);
 var specHold = new Float32Array(SN / 2 + 1).fill(-140);
 var mixBuf = new Float32Array(NBUF);
 var SP = { dbMin: -100, dbMax: 0, hover: null, t: 0, fresh: true };
-var sgridC = $("sgrid");
-var specC = $("spec");
+var sgridC = $2("sgrid");
+var specC = $2("spec");
 var sgx = sgridC.getContext("2d");
 var spx = specC.getContext("2d");
-var specTop = () => Math.min(+$("sTop").value, (S.ctx ? S.ctx.sampleRate : 44100) / 2 - 1);
+var specTop = () => Math.min(+$2("sTop").value, (S.ctx ? S.ctx.sampleRate : 44100) / 2 - 1);
 var fxOf = (hz, w) => Math.log(hz / 20) / Math.log(specTop() / 20) * w;
 var hzAt = (x, w) => 20 * Math.pow(specTop() / 20, x / w);
 var fmtHz = (hz) => hz >= 999.95 ? `${(hz / 1e3).toFixed(hz >= 9995 ? 1 : 2)} kHz` : `${hz.toFixed(hz >= 100 ? 0 : 1)} Hz`;
 var GRAM = { off: document.createElement("canvas"), acc: 0, secs: 12, lut: null };
-var gramOn = () => $("sView").value === "gram";
+var gramOn = () => $2("sView").value === "gram";
 function gramClear() {
   const g = GRAM.off.getContext("2d");
   g.fillStyle = "#031210";
@@ -1767,15 +2208,15 @@ specC.onmousemove = (e) => {
 specC.onmouseleave = () => {
   SP.hover = null;
 };
-$("sTop").onchange = () => {
+$2("sTop").onchange = () => {
   drawSpecGrid();
   gramClear();
 };
-$("sClear").onclick = () => {
+$2("sClear").onclick = () => {
   specHold.fill(-140);
   gramClear();
 };
-$("sView").onchange = () => {
+$2("sView").onchange = () => {
   drawSpecGrid();
   gramClear();
 };
@@ -1783,12 +2224,12 @@ function drawSpec(now, dt) {
   const w = specC.width, h = specC.height, d = dprOf();
   spx.clearRect(0, 0, w, h);
   if (!S.have || !S.ctx) {
-    $("shud").innerHTML = "";
+    $2("shud").innerHTML = "";
     specAvg.fill(-140);
     specHold.fill(-140);
     return;
   }
-  const sr = S.ctx.sampleRate, binHz = sr / SN, ch = $("sChan").value;
+  const sr = S.ctx.sampleRate, binHz = sr / SN, ch = $2("sChan").value;
   let src;
   if (ch === "L" || S.mono) src = S.mb[0];
   else if (ch === "R") src = S.mb[1];
@@ -1797,7 +2238,7 @@ function drawSpec(now, dt) {
     src = mixBuf;
   }
   specFn(src, NBUF - SN, specDb);
-  const a = +$("sAvg").value, hold = $("sHold").checked;
+  const a = +$2("sAvg").value, hold = $2("sHold").checked;
   for (let k = 0; k < specDb.length; k++) {
     specAvg[k] = specAvg[k] < -130 ? specDb[k] : specAvg[k] + (specDb[k] - specAvg[k]) * a;
     specHold[k] = hold ? Math.max(specAvg[k], specHold[k] - 12 * dt) : -140;
@@ -1871,11 +2312,11 @@ function drawSpec(now, dt) {
     spx.stroke();
     left = `${fmtHz(hzAt(hx, w))}  ${(SP.dbMax - SP.hover.y * (SP.dbMax - SP.dbMin)).toFixed(0)} dB`;
   }
-  $("shud").innerHTML = `<span>${left}</span><span>${pk ? `Peak ${fmtHz(pk.hz)} \xB7 ${nn.name} \xB7 ${pk.db.toFixed(1)} dB` : "No signal"}</span>`;
+  $2("shud").innerHTML = `<span>${left}</span><span>${pk ? `Peak ${fmtHz(pk.hz)} \xB7 ${nn.name} \xB7 ${pk.db.toFixed(1)} dB` : "No signal"}</span>`;
   SP.peak = pk;
 }
-var vgridC = $("vgrid");
-var vecC = $("vec");
+var vgridC = $2("vgrid");
+var vecC = $2("vec");
 var vgx = vgridC.getContext("2d");
 var vcx = vecC.getContext("2d");
 function sizeVec() {
@@ -1938,7 +2379,7 @@ function drawVec() {
   vcx.shadowBlur = 0;
 }
 function balBar(b) {
-  const f = $("bfill");
+  const f = $2("bfill");
   if (b === null) {
     f.style.width = "0";
     return;
@@ -1949,7 +2390,7 @@ function balBar(b) {
   f.classList.toggle("off", Math.abs(b) >= 1);
 }
 function corrBar(c) {
-  const f = $("cfill");
+  const f = $2("cfill");
   if (c === null) {
     f.style.width = "0";
     return;
@@ -1966,13 +2407,14 @@ function views(now) {
   if (S.have && S.ctx) {
     if (now - S.lastStats > 250) {
       S.lastStats = now;
-      stats(S.mb[S.mono || $("trigSrc").value !== "R" ? 0 : 1]);
+      stats(S.mb[S.mono || $2("trigSrc").value !== "R" ? 0 : 1]);
     }
   } else if (T.live) tunerUpdate(0);
   drawSpec(now, dt);
   drawVec();
+  loudDraw(now);
 }
-for (const [el2, fn] of [[$("screen"), resize], [$("specBox"), sizeSpec], [$("vecBox"), sizeVec], [tg, () => {
+for (const [el2, fn] of [[$2("screen"), resize], [$2("specBox"), sizeSpec], [$2("vecBox"), sizeVec], [tg, () => {
   fitCanvas(tg);
   drawGauge(null);
 }], [td, () => {
@@ -1985,7 +2427,7 @@ var HOLDMS = 1500;
 var M = { ch: [0, 1].map(() => ({ bar: -Infinity, rms: -Infinity, hold: -Infinity, holdT: 0, holdMark: -Infinity, tp: 0, pk: 0, clip: 0, clipped: false })), t: 0, ct: 0 };
 var mrows = [...document.querySelectorAll(".mrow")];
 var mcv = mrows.map((r) => r.querySelector("canvas"));
-var mscale = $("mscale");
+var mscale = $2("mscale");
 var num = (r, f) => r.querySelector(`[data-f="${f}"]`);
 function resetMeters() {
   for (const c of M.ch) {
@@ -1998,7 +2440,7 @@ function resetMeters() {
   }
   M.ct = 0;
 }
-$("mReset").onclick = resetMeters;
+$2("mReset").onclick = resetMeters;
 for (const r of mrows) num(r, "clip").onclick = () => {
   const c = M.ch[+r.dataset.ch];
   c.clip = 0;
@@ -2017,6 +2459,13 @@ function sizeMeters() {
     c.width = Math.max(50, Math.round(r2.width * d));
     c.height = Math.max(20, Math.round(r2.height * d));
   }
+  for (const c of [lbar, lscale]) {
+    const r2 = c.getBoundingClientRect();
+    c.width = Math.max(50, Math.round(r2.width * d));
+    c.height = Math.max(14, Math.round(r2.height * d));
+  }
+  drawLScale();
+  drawLBar();
   const r = mscale.getBoundingClientRect();
   mscale.width = Math.max(50, Math.round(r.width * d));
   mscale.height = Math.max(14, Math.round(r.height * d));
@@ -2124,25 +2573,142 @@ function meters(now) {
   if (now - M.ct > 200) {
     M.ct = now;
     const x0 = S.mb[0], pkw = peakOf(x0, NBUF - win, NBUF), rw = rmsOf(x0, NBUF - win, NBUF);
-    $("mCrest").textContent = rw > 1e-6 ? `${(Math.round(toDb(pkw / rw) * 10) / 10).toFixed(1)} dB` : "\u2014";
+    $2("mCrest").textContent = rw > 1e-6 ? `${(Math.round(toDb(pkw / rw) * 10) / 10).toFixed(1)} dB` : "\u2014";
     const dc = meanOf(x0, NBUF - win, NBUF);
-    $("mDc").textContent = rw > 1e-6 ? `${sgn(dc * 100, 2)} %` : "\u2014";
+    $2("mDc").textContent = rw > 1e-6 ? `${sgn(dc * 100, 2)} %` : "\u2014";
     if (S.mono) {
-      $("mCorr").textContent = "mono";
-      $("mBal").textContent = "\u2014";
+      $2("mCorr").textContent = "mono";
+      $2("mBal").textContent = "\u2014";
       corrBar(null);
       balBar(null);
     } else {
       const x1 = S.mb[1], r1 = rmsOf(x1, NBUF - win, NBUF);
       const cv = rw > 1e-6 && r1 > 1e-6 ? correlation(x0, x1, NBUF - win, NBUF) : null;
-      $("mCorr").textContent = cv === null ? "\u2014" : sgn(cv, 2);
+      $2("mCorr").textContent = cv === null ? "\u2014" : sgn(cv, 2);
       corrBar(cv);
       const bal = rw > 1e-6 && r1 > 1e-6 ? toDb(rw) - toDb(r1) : null;
-      $("mBal").textContent = bal === null ? "\u2014" : `${sgn(bal, 1)} dB`;
+      $2("mBal").textContent = bal === null ? "\u2014" : `${sgn(bal, 1)} dB`;
       balBar(bal);
     }
   }
 }
+var LD = { gate: new LoudGate(), token: 0, tgt: -14, t: 0, kind: "" };
+var lbar = $2("lbar");
+var lscale = $2("lscale");
+var LMIN = -50;
+window.__loud = LD;
+function loudLoad(ctx) {
+  if (!ctx.__loudP) ctx.__loudP = (async () => {
+    if (!ctx.audioWorklet || typeof AudioWorkletNode === "undefined") throw new Error("no worklet");
+    const url = URL.createObjectURL(new Blob([WORKLET_SRC], { type: "text/javascript" }));
+    try {
+      await ctx.audioWorklet.addModule(url);
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+    return "worklet";
+  })().catch(() => "script");
+  return ctx.__loudP;
+}
+function loudAttach(ctx, srcL, srcR) {
+  const my = ++LD.token;
+  LD.gate.reset();
+  loudLoad(ctx).then((kind) => {
+    if (my !== LD.token || !S.nodes) return;
+    const merger = ctx.createChannelMerger(2);
+    srcL.connect(merger, 0, 0);
+    if (srcR) srcR.connect(merger, 0, 1);
+    let node;
+    if (kind === "worklet") {
+      node = new AudioWorkletNode(ctx, "metrx-loud", { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 2, channelCountMode: "explicit", outputChannelCount: [1] });
+      node.port.onmessage = (m) => {
+        if (my === LD.token) LD.gate.push(m.data);
+      };
+    } else {
+      node = ctx.createScriptProcessor(4096, 2, 1);
+      const blk = new LoudBlock(ctx.sampleRate, (e) => {
+        if (my === LD.token) LD.gate.push(e);
+      });
+      node.onaudioprocess = (ev) => blk.run(ev.inputBuffer.getChannelData(0), ev.inputBuffer.getChannelData(1));
+    }
+    merger.connect(node);
+    node.connect(S.mute);
+    S.nodes.push(merger, node);
+    LD.kind = kind;
+  });
+}
+var lx = (l, w) => Math.max(0, Math.min(1, (l - LMIN) / -LMIN)) * w;
+function drawLScale() {
+  const c = lscale, g = c.getContext("2d"), d = window.devicePixelRatio || 1;
+  g.clearRect(0, 0, c.width, c.height);
+  g.fillStyle = "#84b0a3";
+  g.strokeStyle = "#84b0a3";
+  g.font = `${10.5 * d}px ui-monospace, Menlo, monospace`;
+  g.textBaseline = "top";
+  for (const l of [-50, -40, -30, -20, -10, 0]) {
+    const x = Math.round(lx(l, c.width - 1)) + 0.5;
+    g.beginPath();
+    g.moveTo(x, 0);
+    g.lineTo(x, 4 * d);
+    g.stroke();
+    g.textAlign = l === -50 ? "left" : l === 0 ? "right" : "center";
+    g.fillText(String(l), x, 5 * d);
+  }
+}
+function drawLBar(live = false) {
+  const c = lbar, g = c.getContext("2d"), w = c.width, h = c.height, m = live ? LD.gate.mom : -Infinity, st = live ? LD.gate.short : -Infinity, tg2 = LD.tgt;
+  g.fillStyle = "#031210";
+  g.fillRect(0, 0, w, h);
+  const px = (l) => Math.round(lx(l, w)), pad = Math.round(h * 0.16);
+  g.strokeStyle = "rgba(79,208,224,.35)";
+  g.lineWidth = 1;
+  g.beginPath();
+  for (const l of [-40, -30, -20, -10]) {
+    const x = px(l) + 0.5;
+    g.moveTo(x, 0);
+    g.lineTo(x, h);
+  }
+  g.stroke();
+  if (m > LMIN) {
+    g.fillStyle = tg2 !== null && m > tg2 + 3 ? "#ff6b5b" : tg2 !== null && m > tg2 + 1 ? "#ffbd5c" : "#3bb8d0";
+    g.fillRect(0, Math.round(h * 0.3), px(m), h - 2 * Math.round(h * 0.3));
+  }
+  if (st > LMIN) {
+    g.fillStyle = "#e4f6ec";
+    g.fillRect(Math.min(w - 2, px(st)) - 1, pad - 2, 3, h - 2 * pad + 4);
+  }
+  if (tg2 !== null) {
+    g.fillStyle = "#ffbd5c";
+    g.fillRect(px(tg2) - 1, 0, 2, h);
+  }
+  g.strokeStyle = "#000";
+  g.strokeRect(0.5, 0.5, w - 1, h - 1);
+}
+var lTxt = (v) => v === -Infinity || v < -70 ? "< \u221270 LUFS" : dbTxt(v, " LUFS");
+function loudDraw(now) {
+  const g = LD.gate, live = !!(S.have && S.ctx);
+  drawLBar(live);
+  if (now - LD.t < 200) return;
+  LD.t = now;
+  $2("lMom").textContent = live ? lTxt(g.mom) : "\u2014";
+  $2("lShort").textContent = live && g.n >= 30 ? lTxt(g.short) : "\u2014";
+  const it = g.integrated(), ra = g.range(), have = g.n >= 4 && it > -Infinity;
+  $2("lInt").textContent = have ? lTxt(it) : "\u2014";
+  $2("lLra").textContent = ra === null ? "\u2014" : `${ra.toFixed(1)} LU`;
+  const sec = Math.floor(g.seconds);
+  $2("lTime").textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+  $2("lDelta").textContent = have && LD.tgt !== null ? `${sgn(it - LD.tgt, 1)} LU` : "\u2014";
+  $2("lInt").classList.toggle("over", have && LD.tgt !== null && it > LD.tgt + 1);
+}
+$2("lTgt").onchange = () => {
+  LD.tgt = $2("lTgt").value === "" ? null : +$2("lTgt").value;
+  drawLBar(!!(S.have && S.ctx));
+  LD.t = 0;
+};
+$2("lReset").onclick = lbar.onclick = () => {
+  LD.gate.reset();
+  LD.t = 0;
+};
 window.addEventListener("resize", () => {
   sizeMeters();
   sizeSpec();
@@ -2206,6 +2772,15 @@ frame();
 <!-- What's new: shared snippet (tools/whatsnew-snippet.html in s950rx-working). Edit the JSON block per release. -->
 <script id="whatsnew-data" type="application/json" data-app="Metrx" data-key="metrx_whatsnew" data-legacy="metrx_build" data-accent="#4fd0e0">
 [
+  {
+    "build": 11,
+    "version": "v0.6",
+    "date": "2 Dec 2026",
+    "items": [
+      "Loudness in LUFS: momentary, short-term and integrated, with the loudness range and a bar with a target line (streaming, podcast, EBU R128 or US TV). It follows the EBU R128 and ITU BS.1770 method.",
+      "New MIDI monitor, from the MIDI monitor button at the top: every message in words, a keyboard showing the notes held, the tempo from the clock, and filters by message type, channel and input. SysEx is there if you tick it. It needs Chrome or Edge."
+    ]
+  },
   {
     "build": 9,
     "version": "v0.5",
