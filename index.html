@@ -236,12 +236,12 @@ footer.credit .ver { color:#5f8f83; }
 
 /* ===== Metrx layout (build 3): everything on one screen =====
    Sized for a 27" display (BenQ MA270S at its usual 2560 x 1440 setting: roughly 1440 x 1300 of browser window). The page is exactly one window tall and the scope screen takes
-   whatever height is left, so nothing scrolls. Below about 1170 px of height it stops shrinking and the page scrolls instead. */
-body { height:max(100vh, 1170px); display:flex; flex-direction:column; }
+   whatever height is left, so nothing scrolls. Below about 1410 px of height (the MIDI monitor is always shown) it stops shrinking and the page scrolls instead. */
+body { height:max(100vh, 1410px); display:flex; flex-direction:column; }
 body > main { flex:1; min-height:0; display:flex; flex-direction:column; padding-bottom:6px; }
 main > header { margin-bottom:10px; }
 .layout { flex:1; min-height:0; grid-template-rows:minmax(0, 1fr); align-items:stretch; }
-.side { display:flex; flex-direction:column; gap:12px; min-height:0; overflow-y:auto; scrollbar-width:thin; } .side .panel { margin:0; flex:none; }
+.side { display:flex; flex-direction:column; gap:12px; min-height:0; } .side .panel { margin:0; flex:none; }
 .side .tuner { flex:1 0 auto; display:flex; flex-direction:column; }
 .main { display:flex; flex-direction:column; gap:12px; min-height:0; } .main > .panel, .main > .views { margin:0; }
 .main > .panel:first-child { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
@@ -276,7 +276,7 @@ footer.credit { margin:4px 0 8px; }
 @media (max-width:900px) { body { height:auto; } .views { grid-template-columns:1fr; height:auto; } .views .panel { height:300px; } .screen { min-height:300px; } }
 
 /* install offer and update note (as in the other apps, in the Metrx colours) */
-#installBtn { display:none; margin-left:10px; align-self:center; height:auto; min-height:0; padding:5px 11px; font-size:12px; }
+#installBtn { display:none; margin-left:auto; align-self:center; height:auto; min-height:0; padding:5px 11px; font-size:12px; }
 #installBtn.show { display:inline-flex; }
 .installbar { display:none; align-items:center; gap:12px; margin:0 0 10px; background:#0f2e2b; border:1px solid var(--edge); border-radius:8px; padding:8px 14px; font-size:13px; }
 .installbar.show { display:flex; } .installbar .msg { flex:1; } .installbar .msg b { color:var(--accent); }
@@ -335,8 +335,6 @@ footer.credit .wn-link { margin-left:8px; color:inherit; background:none; border
 
 /* MIDI monitor */
 .main > .midi { flex:none; margin:0; } .midi[hidden] { display:none; }
-body.midi-on { height:max(100vh, 1410px); }
-#midiBtn { margin-left:auto; align-self:center; height:auto; min-height:0; padding:5px 11px; font-size:12px; } #midiBtn[aria-pressed="true"] { background:var(--accent); color:#06201e; border-color:var(--accent); }
 .midi .cap .mstat { margin-left:auto; font:11.5px ui-monospace, Menlo, Consolas, monospace; letter-spacing:0; color:var(--quiet); }
 .midi .mctl { margin:8px 0; gap:6px 12px; flex-wrap:wrap; align-items:center; }
 .midi .mctl select { height:32px; min-height:32px; font-size:14px; padding:0 30px 0 10px; width:136px; } .midi .mctl button { height:32px; min-height:32px; font-size:14px; }
@@ -351,7 +349,7 @@ body.midi-on { height:max(100vh, 1410px); }
 .ml.k-noteon .ty { color:#4fd0e0; } .ml.k-noteoff .ty { color:#5c8f9a; } .ml.k-cc .ty { color:#ffbd5c; } .ml.k-bend .ty, .ml.k-pressure .ty, .ml.k-poly .ty { color:#9be3ee; } .ml.k-program .ty { color:#e4f6ec; } .ml.k-sysex .ty { color:#ff9d8a; } .ml.k-clock .ty, .ml.k-transport .ty, .ml.k-sense .ty, .ml.k-sys .ty { color:var(--quiet); }
 .mside { display:flex; flex-direction:column; gap:8px; min-height:0; } .mside canvas { width:100%; height:44px; display:block; border-radius:3px; background:#031210; }
 .mside .meas { grid-template-columns:auto 1fr auto 1fr; gap:6px 10px; margin:0; } .mside .meas dd { text-align:right; white-space:nowrap; }
-@media (max-width:900px) { body.midi-on { height:auto; } .mbody { grid-template-columns:1fr; height:auto; } .mlog { height:140px; } }
+@media (max-width:900px) { .mbody { grid-template-columns:1fr; height:auto; } .mlog { height:140px; } }
 
 /* the page's button shadow stays off the update bar and the What's new panel */
 dialog.wn button, .installbar button { text-shadow:none; }
@@ -363,7 +361,7 @@ dialog.wn button, .installbar button { text-shadow:none; }
 <body>
 <main>
   <div class="installbar" id="installBar"><div class="msg"><b>Metrx works as an app on your computer.</b> <span id="installHint">Its own window and Dock icon, and it opens without a connection.</span></div><button class="go" id="installBarBtn" type="button">Install app</button><button id="installBarNo" type="button">Not now</button></div>
-  <header><div class="brand"><h1>Met<span>rx</span></h1><p class="sub">Scope, spectrum, loudness, MIDI and a tuner for synths and samplers</p></div><button id="midiBtn" type="button" aria-pressed="false" aria-controls="midiPanel" title="Show what your MIDI devices send: notes, controllers, clock and more">MIDI monitor</button><button id="installBtn" type="button" title="Install Metrx as an app: its own window and Dock icon, and it works offline">Install app</button></header>
+  <header><div class="brand"><h1>Met<span>rx</span></h1><p class="sub">Scope, spectrum, loudness, MIDI and a tuner for synths and samplers</p></div><button id="installBtn" type="button" title="Install Metrx as an app: its own window and Dock icon, and it works offline">Install app</button></header>
   <div class="layout">
     <aside class="side">
       <section class="panel"><div class="cap">Input</div>
@@ -430,7 +428,7 @@ dialog.wn button, .installbar button { text-shadow:none; }
           <div class="mstats vstats"><span title="Left against right: +1 the same, 0 unrelated, -1 opposite polarity (they cancel in mono)">Correlation <b id="mCorr">—</b></span><span title="Left RMS minus right RMS">Balance <b id="mBal">—</b></span></div>
         </section>
       </div>
-      <section class="panel midi" id="midiPanel" hidden><div class="cap">MIDI monitor<span class="mstat" id="mStat" role="status"></span></div>
+      <section class="panel midi" id="midiPanel"><div class="cap">MIDI monitor<span class="mstat" id="mStat" role="status"></span></div>
         <div class="row ctl mctl">
           <select id="mIn" aria-label="MIDI input" title="Which MIDI input to watch"><option value="">All inputs</option></select>
           <select id="mCh" aria-label="MIDI channel" title="Show one channel only"><option value="">All channels</option></select>
@@ -452,7 +450,7 @@ dialog.wn button, .installbar button { text-shadow:none; }
     </div>
   </div>
 </main>
-<footer class="credit"><div class="frow"><p class="disc">Works in Chrome, Edge and Safari. The audio never leaves your computer.</p><p class="line"><a class="kofi" href="https://ko-fi.com/optfx">Support OPT-FX on Ko-fi</a><span class="sep">·</span><a class="kofi home" href="https://opt-fx.com/" target="_blank" rel="noopener" title="All the OPT-FX apps">More apps at opt-fx.com</a><span class="sep">·</span><span>Made by OPT</span><span class="ver" title="Build 13">v0.6</span><a class="homelogo" href="https://opt-fx.com/" target="_blank" rel="noopener" title="OPT-FX home" aria-label="OPT-FX home"><svg viewBox="0 0 400 400" role="img" aria-label="OPT logo: a striped sun"><defs><mask id="sunmaskf"><rect width="400" height="400" fill="#fff"/><rect y="224" width="400" height="8"/><rect y="262" width="400" height="13"/><rect y="302" width="400" height="18"/><rect y="344" width="400" height="24"/></mask></defs><circle cx="200" cy="200" r="196" fill="#FF8A1F" mask="url(#sunmaskf)"/></svg></a></p></div></footer>
+<footer class="credit"><div class="frow"><p class="disc">Works in Chrome, Edge and Safari. The audio never leaves your computer.</p><p class="line"><a class="kofi" href="https://ko-fi.com/optfx">Support OPT-FX on Ko-fi</a><span class="sep">·</span><a class="kofi home" href="https://opt-fx.com/" target="_blank" rel="noopener" title="All the OPT-FX apps">More apps at opt-fx.com</a><span class="sep">·</span><span>Made by OPT</span><span class="ver" title="Build 14">v0.6</span><a class="homelogo" href="https://opt-fx.com/" target="_blank" rel="noopener" title="OPT-FX home" aria-label="OPT-FX home"><svg viewBox="0 0 400 400" role="img" aria-label="OPT logo: a striped sun"><defs><mask id="sunmaskf"><rect width="400" height="400" fill="#fff"/><rect y="224" width="400" height="8"/><rect y="262" width="400" height="13"/><rect y="302" width="400" height="18"/><rect y="344" width="400" height="24"/></mask></defs><circle cx="200" cy="200" r="196" fill="#FF8A1F" mask="url(#sunmaskf)"/></svg></a></p></div></footer>
 <script>
 // ---------- App: offline use, install offer, window size, update note ----------
 try {
@@ -698,8 +696,6 @@ var LO = 21;
 var HI = 108;
 var MI = { access: null, sysex: false, open: false, paused: false, t0: performance.now(), queue: [], held: /* @__PURE__ */ new Map(), tempo: new Tempo(), keysDirty: true, last: null, bend: null, mod: null, press: null, text: 0, rows: 0, count: 0, ports: 0 };
 window.__midi = MI;
-var mpanel = $("midiPanel");
-var btn = $("midiBtn");
 var logEl = $("mLog");
 var keys = $("mKeys");
 var say = (t) => {
@@ -865,31 +861,11 @@ function loop(now) {
 new ResizeObserver(() => {
   MI.keysDirty = true;
 }).observe(keys);
-async function setOpen(v) {
-  MI.open = v;
-  mpanel.hidden = !v;
-  btn.setAttribute("aria-pressed", String(v));
-  document.body.classList.toggle("midi-on", v);
-  try {
-    localStorage.setItem("metrx_midi", v ? "1" : "");
-  } catch (e) {
-  }
-  if (v) {
-    MI.keysDirty = true;
-    MI.t0 = performance.now();
-    if (!MI.access) await getAccess(false);
-    else refresh();
-    requestAnimationFrame(loop);
-  } else if (MI.access) for (const i of MI.access.inputs.values()) i.onmidimessage = null;
-}
-btn.onclick = () => setOpen(!MI.open);
-if (!supported) {
-  btn.title = "Web MIDI needs Chrome or Edge";
-}
-try {
-  if (localStorage.getItem("metrx_midi") === "1") setOpen(true);
-} catch (e) {
-}
+MI.open = true;
+MI.keysDirty = true;
+MI.t0 = performance.now();
+getAccess(false);
+requestAnimationFrame(loop);
 
 // src/loud.js
 var K_SRC = `
@@ -2783,7 +2759,7 @@ frame();
     "date": "2 Dec 2026",
     "items": [
       "Loudness in LUFS: momentary, short-term and integrated, with the loudness range and a bar with a target line (streaming, podcast, EBU R128 or US TV). It follows the EBU R128 and ITU BS.1770 method.",
-      "New MIDI monitor, from the MIDI monitor button at the top: every message in words, a keyboard showing the notes held, the tempo from the clock, and filters by message type, channel and input. SysEx is there if you tick it. It needs Chrome or Edge."
+      "New MIDI monitor, always shown under the Stereo panel: every message in words, a keyboard showing the notes held, the tempo from the clock, and filters by message type, channel and input. SysEx is there if you tick it. It needs Chrome or Edge."
     ]
   },
   {
